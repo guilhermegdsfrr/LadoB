@@ -228,7 +228,7 @@ a {
     max-width: 850px;
     font-size: 19px;
     line-height: 1.9;
-    color: #f4efe6;
+    color: #f5f2ed;
     margin-left: auto;
     margin-right: auto;
     margin-left: auto;
@@ -262,7 +262,7 @@ a {
 /* NOSSO PROPÓSITO */
 
 .proposito {
-    background-color: var(--bege);
+    background-color: #e9dfce;
 
     width: 100%;
     padding: 100px 20px;
@@ -276,7 +276,7 @@ a {
 
 .proposito h2 {
     font-size: 38px;
-    color: #dd771c;
+    color: #a46d35;
     margin-bottom: 25px;
 }
 
@@ -286,7 +286,7 @@ a {
 
     font-size: 19px;
     line-height: 1.8;
-    color: #7b4d25;
+    color: #30271f;
 }
 
 /* RODAPÉ */
