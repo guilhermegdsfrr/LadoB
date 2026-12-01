@@ -1,4 +1,3 @@
-
 /* =================================
    CONFIGURAÇÕES GERAIS
 ================================= */
@@ -74,8 +73,12 @@ body {
     background-color: #e9dfce;
     text-align: center;
     padding: 75px 35px;
-    margin: 45px 0 65px;
-    border-radius: 4px;
+    margin: 45px calc(50% - 50vw) 65px;
+    border-radius: 0;
+}
+
+body {
+    overflow-x: hidden;
 }
 
 .apresentacao h2 {
@@ -100,7 +103,7 @@ body {
     padding-bottom: 80px;
 }
 
-.secao-eventos > h2 {
+.secao-eventos>h2 {
     text-align: center;
     font-size: 32px;
     margin-bottom: 40px;
@@ -183,7 +186,7 @@ body {
     line-height: 1.4;
 }
 
-.conteudo-evento > p {
+.conteudo-evento>p {
     font-size: 16px;
     color: #756456;
     margin-bottom: 15px;
@@ -332,7 +335,7 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .secao-eventos > h2 {
+    .secao-eventos>h2 {
         font-size: 27px;
     }
 
@@ -340,9 +343,11 @@ body {
 
 /* ===== CAIXA DE DETALHES (MODAL) ===== */
 .modal {
-    display: none;                     /* escondida por padrão */
+    display: none;
+    /* escondida por padrão */
     position: fixed;
-    inset: 0;                          /* ocupa a tela toda */
+    inset: 0;
+    /* ocupa a tela toda */
     background-color: rgba(0, 0, 0, 0.6);
     justify-content: center;
     align-items: center;
@@ -350,7 +355,8 @@ body {
 }
 
 .modal:target {
-    display: flex;                     /* aparece quando o link é clicado */
+    display: flex;
+    /* aparece quando o link é clicado */
 }
 
 .modal-caixa {
