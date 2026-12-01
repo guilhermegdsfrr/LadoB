@@ -73,7 +73,7 @@ body {
     background-color: #e9dfce;
     text-align: center;
     padding: 75px 35px;
-    margin: 45px calc(50% - 50vw) 65px;
+    margin: 0 calc(50% - 50vw) 65px;
     border-radius: 0;
 }
 
