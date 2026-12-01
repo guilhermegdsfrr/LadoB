@@ -3,35 +3,35 @@
     background-color: #EADFCB;
 }
 
-.parte1 h1 {
-    font-size: 55px;
+.parte1 h1{
+    font-size:55px ;
 }
 
-.parte1 h3 {
+.parte1 h3{
     text-transform: uppercase;
     color: #B93C0A;
 }
 
-.parte1 p {
+.parte1 p{
     font-size: 25px;
     margin-top: 15px;
 }
 
-.passo {
-    background-color: white;
+.passo{
+    background-color:white;
     border-radius: 10px;
     padding: 10px;
     padding-top: 25px;
-
+    
 }
 
-.passos {
+.passos{
     display: flex;
     gap: 20px;
     margin-top: 15px;
 }
 
-.numero {
+.numero{
     background-color: #B93C0A;
     padding: 15px;
     font-size: 20px;
@@ -39,6 +39,6 @@
     border-radius: 50px;
 }
 
-.passo p {
+.passo p{
     margin-top: 20px;
 }
