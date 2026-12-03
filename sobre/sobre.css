@@ -175,8 +175,8 @@ a {
 }
 
 .apresentacao-disco img {
-    width: 340px;
-    height: 340px;
+    width: 100%;
+    height: auto;
     display: block;
 }
 
@@ -248,27 +248,8 @@ a {
     transform: translateY(20px);
 }
 
-.historia h2 {
-    font-size: 38px;
-    color: #fffaf2;
-    margin-bottom: 30px;
-}
-
-.historia p {
-    max-width: 850px;
-    font-size: 19px;
-    line-height: 1.9;
-    color: #f5f2ed;
-    margin-left: auto;
-    margin-right: auto;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 12px;
-    line-height: 1.6;
-}
-
 @media (prefers-reduced-motion: reduce) {
-    #slide {
+    #slide, .historia-conteudo {
         transition: none;
     }
 }
@@ -281,11 +262,11 @@ a {
 
 .historia p {
     max-width: 850px;
-
     font-size: 19px;
     line-height: 1.9;
-
     color: var(--marrom-texto);
+    margin-left: auto;
+    margin-right: auto;
     margin-bottom: 22px;
 }
 

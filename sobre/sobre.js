@@ -1,14 +1,11 @@
 // lista de imagens do carrossel
-
-console.log("JavaScritp funcionando")
-
 const imagens = [
     "imagens_fundo/fundo 1.png",
     "imagens_fundo/fundo 2.png",
     "imagens_fundo/fundo 3.png",
 ];
 
-// anti carregamento das imagens
+// Pré- carregamento das imagens
 
 imagens.forEach(caminho => {
     const imagem = new Image();
@@ -46,7 +43,7 @@ const slide2 = document.getElementById("slide2");
 
 let indiceAtual = 0;
 let usandoSlide1 = true;
-const tempoTroca = 8000;
+const tempoTroca = 11000;
 
 // Função para trocar as imagens
 
