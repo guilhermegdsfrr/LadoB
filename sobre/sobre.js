@@ -46,7 +46,7 @@ const slide2 = document.getElementById("slide2");
 
 let indiceAtual = 0;
 let usandoSlide1 = true;
-const tempoTroca = 12000;
+const tempoTroca = 8000;
 
 // Função para trocar as imagens
 
