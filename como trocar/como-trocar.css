@@ -1,44 +1,488 @@
-.parte1 {
-    padding: 70px;
-    background-color: #EADFCB;
+/*CONFIGURAÇÕES DA PÁGINA */
+.pagina-troca {
+    --creme: #EADFCB;
+    --creme-claro: #F5EFE5;
+    --laranja: #B93C0A;
+    --marrom: #30271E;
+    --branco: #FFFFFF;
+
+    background-color: var(--creme);
+    color: var(--marrom);
+    overflow: hidden;
 }
 
-.parte1 h1{
-    font-size:55px ;
+.pagina-troca * {
+    box-sizing: border-box;
 }
 
-.parte1 h3{
-    text-transform: uppercase;
-    color: #B93C0A;
+.pagina-troca h1,
+.pagina-troca h2,
+.pagina-troca h3,
+.pagina-troca p {
+    margin: 0;
 }
 
-.parte1 p{
-    font-size: 25px;
-    margin-top: 15px;
+.pagina-troca h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.15;
 }
 
-.passo{
-    background-color:white;
-    border-radius: 10px;
-    padding: 10px;
-    padding-top: 25px;
-    
+.pagina-troca p {
+    font-size: 17px;
+    line-height: 1.7;
 }
 
-.passos{
+.troca-tag {
+    display: block;
+    color: var(--laranja);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+
+/* SEÇÃO 1 - APRESENTAÇÃO */
+
+.troca-hero {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 90px 8%;
+    min-height: 500px;
+}
+
+.troca-hero-texto {
+    flex: 1;
+    max-width: 650px;
+}
+
+.troca-hero-texto h1 {
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.troca-hero-texto p {
+    font-size: 20px;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.troca-botao {
+    display: inline-block;
+    padding: 16px 28px;
+    background-color: var(--laranja);
+    color: var(--branco);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.troca-botao:hover {
+    background-color: var(--marrom);
+    transform: translateY(-3px);
+}
+
+.troca-hero-imagem {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* DISCO DE VINIL*/
+
+.troca-vinil {
+    display: block;
+    width: 400px;
+    height: 400px;
+    max-width: 100%;
+    object-fit: contain;
+    animation: troca-girar 7s linear infinite;
+}
+
+@keyframes troca-girar {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* SEÇÃO 2 - PASSO A PASSO */
+
+.troca-processo {
+    background-color: var(--creme-claro);
+    padding: 80px 8%;
+    scroll-margin-top: 100px;
+}
+
+.troca-titulo {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.troca-titulo p {
     margin-top: 15px;
 }
 
-.numero{
-    background-color: #B93C0A;
-    padding: 15px;
-    font-size: 20px;
-    color: #EADFCB;
-    border-radius: 50px;
+.troca-passos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
 }
 
-.passo p{
+.troca-card {
+    position: relative;
+    background-color: var(--branco);
+    padding: 30px 25px;
+    border-radius: 12px;
+    border-bottom: 4px solid var(--laranja);
+
+    box-shadow: 0 5px 15px #30271e0d;
+
+    transition: transform 0.3s,
+                box-shadow 0.3s;
+}
+
+.troca-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #30271e20;
+}
+
+.troca-numero {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--laranja);
+}
+
+.troca-icone {
+    width: 65px;
+    height: 65px;
+    background-color: var(--creme);
+    color: var(--laranja);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+.troca-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.troca-card p {
+    font-size: 16px;
+    color: #62584D;
+}
+
+
+/* SEÇÃO 3 - AVALIAÇÃO */
+
+.troca-avaliacao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+
+    background-color: var(--marrom);
+    color: var(--creme);
+    padding: 90px 8%;
+}
+
+.troca-avaliacao-imagem img {
+    display: block;
+    width: 100%;
+    height: 490px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 12px 12px 0 var(--laranja);
+}
+
+.troca-avaliacao .troca-tag {
+    color: #EBAA78;
+}
+
+.troca-avaliacao-texto > p {
     margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.troca-criterios {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.troca-criterio {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    border-bottom: 1px solid #ffffff20;
+    padding-bottom: 18px;
+}
+
+.troca-criterio > span {
+    color: #EBAA78;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.troca-criterio h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.troca-criterio p {
+    font-size: 15px;
+    color: #D3C7B7;
+}
+
+
+/* SEÇÃO 4 - DÚVIDAS FREQUENTES */
+.troca-faq-imagem {
+    display: block;
+    width: 382px;
+    max-width: 100%;
+    height: auto;
+    margin-top: -20px;
+    object-fit: contain;
+}
+
+.troca-faq {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: start;
+    gap: 70px;
+    padding: 20px 8%;
+}
+
+.troca-faq-intro p {
+    margin-top: 10px;
+    max-width: 350px;
+}
+
+.troca-perguntas {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.troca-perguntas details {
+    background-color: var(--creme-claro);
+    border-radius: 8px;
+    border: 1px solid #30271e15;
+    overflow: hidden;
+}
+
+.troca-perguntas summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 22px;
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+    list-style: none;
+    transition: 0.3s;
+}
+
+.troca-perguntas summary::-webkit-details-marker {
+    display: none;
+}
+
+.troca-perguntas summary::after {
+    content: "+";
+    color: var(--laranja);
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.troca-perguntas details[open] summary::after {
+    content: "−";
+}
+
+.troca-perguntas details[open] summary {
+    color: var(--laranja);
+}
+
+.troca-perguntas summary:hover {
+    color: var(--laranja);
+}
+
+.troca-perguntas details p {
+    padding: 0 22px 22px;
+    font-size: 16px;
+    color: #62584D;
+}
+
+
+/* SEÇÃO 5 - CHAMADA FINAL */
+
+.troca-final {
+    background-color: #49392c;
+    color: var(--branco);
+    text-align: center;
+    padding: 80px 8%;
+}
+
+.troca-final .troca-tag {
+    color: var(--creme);
+}
+
+.troca-final h2 {
+    font-size: clamp(40px, 5vw, 60px);
+    margin-bottom: 20px;
+}
+
+.troca-final p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.troca-botao-final {
+    display: inline-block;
+    background-color: #B93C0A;
+    color: var(--branco);
+    padding: 18px 35px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.troca-botao-final:hover {
+    background-color: var(--creme);
+    color: var(--marrom);
+    transform: translateY(-3px);
+}
+
+.troca-frase-final {
+    display: block;
+    margin-top: 35px;
+    font-size: 14px;
+    opacity: 0.85;
+    letter-spacing: 1px;
+}
+
+
+/* ACESSIBILIDADE */
+
+.pagina-troca a:focus-visible,
+.pagina-troca summary:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .troca-vinil {
+        animation: none;
+    }
+
+    .pagina-troca * {
+        transition: none;
+    }
+}
+
+
+/* RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 1000px) {
+
+    .troca-passos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .troca-hero {
+        gap: 30px;
+        padding: 70px 6%;
+    }
+
+    .troca-vinil {
+        width: 280px;
+    }
+
+    .troca-avaliacao {
+        gap: 40px;
+    }
+
+    .troca-faq {
+        gap: 40px;
+    }
+}
+
+
+/* RESPONSIVIDADE - CELULARES */
+
+@media (max-width: 700px) {
+
+    .troca-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 6%;
+        gap: 45px;
+    }
+
+    .troca-hero-texto p {
+        font-size: 17px;
+    }
+
+    .troca-hero-imagem {
+        width: 100%;
+    }
+
+    .troca-vinil {
+        width: 240px;
+    }
+
+    .troca-processo,
+    .troca-avaliacao,
+    .troca-faq,
+    .troca-final {
+        padding: 60px 6%;
+    }
+
+    .troca-passos {
+        grid-template-columns: 1fr;
+    }
+
+    .troca-avaliacao {
+        grid-template-columns: 1fr;
+    }
+
+    .troca-avaliacao-imagem img {
+        height: 300px;
+    }
+
+    .troca-faq {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .troca-faq-intro p {
+        max-width: 100%;
+    }
+
+    .troca-final p {
+        font-size: 17px;
+    }
 }

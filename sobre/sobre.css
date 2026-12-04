@@ -256,7 +256,7 @@ a {
 
 .historia h2 {
     font-size: 38px;
-    color: var(--marrom-titulo);
+    color: #f4efe6;
     margin-bottom: 30px;
 }
 
@@ -264,7 +264,7 @@ a {
     max-width: 850px;
     font-size: 19px;
     line-height: 1.9;
-    color: var(--marrom-texto);
+    color: #f4efe6;
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 22px;
@@ -281,12 +281,12 @@ a {
 }
 
 .proposito .subtitulo {
-    color: var(--dourado);
+    color: #30271f;
 }
 
 .proposito h2 {
     font-size: 38px;
-    color: #a46d35;
+    color: #B93C0A;
     margin-bottom: 25px;
 }
 
@@ -335,7 +335,7 @@ a {
 .proposito-linha {
     width: 60px;
     height: 3px;
-    background-color: #a46d35;
+    background-color: #B93C0A;
     margin-bottom: 25px;
 }
 
