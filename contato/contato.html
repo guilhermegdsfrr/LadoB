@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contato | Lado B</title>
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="contato.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="logo">
+        <h1>Lado B</h1>
+        <div class="imagem1">
+          <img src="../logo.png" alt="Logo mascote" />
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="../inicio/inicio.html">Início</a>
+        <a href="../acervo/acervo.html">Acervo</a>
+        <a href="../como trocar/como-trocar.html">Como Trocar</a>
+        <a href="../eventos/eventos.html">Eventos</a>
+        <a href="../sobre/sobre.html">Sobre</a>
+        <a href="contato.html" class="ativo">Contato</a>
+      </nav>
+    </header>
+
+    <section class="contato-hero">
+      <div class="contato-limite">
+        <div class="contato-hero-texto">
+          <p class="contato-etiqueta">Lado A é você. Lado B somos nós.</p>
+          <h2>Põe pra tocar<br />a sua mensagem</h2>
+          <p>
+            Dúvida sobre troca, evento ou aquele disco raro? Escreva pra gente e
+            a gente responde o mais rápido possível.
+          </p>
+        </div>
+      </div>
+
+      <img class="contato-disco" src="../disco.png" alt="" />
+    </section>
+
+    <main class="contato-limite contato-grade">
+      <section class="contato-capa">
+        <h3>Deixe seu recado</h3>
+
+        <form id="form-contato">
+          <fieldset class="contato-assuntos">
+            <legend>Sobre o que é?</legend>
+            <input
+              type="radio"
+              id="a-trocas"
+              name="assunto"
+              value="Trocas"
+              checked
+            />
+            <label for="a-trocas">Trocas</label>
+
+            <input type="radio" id="a-eventos" name="assunto" value="Eventos" />
+            <label for="a-eventos">Eventos</label>
+
+            <input type="radio" id="a-acervo" name="assunto" value="Acervo" />
+            <label for="a-acervo">Acervo</label>
+
+            <input type="radio" id="a-outro" name="assunto" value="Outro" />
+            <label for="a-outro">Outro</label>
+          </fieldset>
+
+          <div class="contato-campo">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" name="nome" required />
+          </div>
+
+          <div class="contato-campo">
+            <label for="email">Seu e-mail</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="contato-campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="contato-enviar">
+            <span aria-hidden="true">▶</span> Enviar
+          </button>
+        </form>
+      </section>
+
+      <aside class="contato-faixas">
+        <h3>Tracklist</h3>
+        <p class="contato-faixas-sub">Escolha a faixa que preferir.</p>
+
+        <ol>
+          <li>
+            <span class="faixa-num">01</span>
+            <span class="faixa-nome">E-mail</span>
+            <span class="faixa-pontos"></span>
+            <a href="mailto:contato@ladob.com.br">contato@ladob.com.br</a>
+          </li>
+          <li>
+            <span class="faixa-num">02</span>
+            <span class="faixa-nome">WhatsApp</span>
+            <span class="faixa-pontos"></span>
+            <a href="https://wa.me/5540028922" target="_blank" rel="noopener"
+              >4002-8922</a
+            >
+          </li>
+          <li>
+            <span class="faixa-num">03</span>
+            <span class="faixa-nome">Instagram</span>
+            <span class="faixa-pontos"></span>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener"
+              >@ladob</a
+            >
+          </li>
+          <li>
+            <span class="faixa-num">04</span>
+            <span class="faixa-nome">Seg a sex</span>
+            <span class="faixa-pontos"></span>
+            <span class="faixa-tempo">8h às 18h</span>
+          </li>
+          <li>
+            <span class="faixa-num">05</span>
+            <span class="faixa-nome">Sábado</span>
+            <span class="faixa-pontos"></span>
+            <span class="faixa-tempo">8h às 14h</span>
+          </li>
+        </ol>
+      </aside>
+    </main>
+
+    <footer class="rodape">
+      <div class="rodape-conteudo">
+        <div class="rodape-logo">
+          <h2>Lado B</h2>
+
+          <p>
+            Conectando colecionadores, compartilhando música e mantendo a paixão
+            pelo vinil viva.
+          </p>
+        </div>
+
+        <div class="rodape-links">
+          <h3>Navegação</h3>
+
+          <a href="../inicio/inicio.html" class="ativo">Início</a>
+          <a href="../acervo/acervo.html">Acervo</a>
+          <a href="../como trocar/como-trocar.html">Como Trocar</a>
+          <a href="../eventos/eventos.html">Eventos</a>
+          <a href="../sobre/sobre.html">Sobre</a>
+          <a href="contato.html">Contato</a>
+        </div>
+
+        <div class="rodape-info">
+          <h3>Nosso propósito</h3>
+
+          <p>
+            Incentivar a cultura musical, a sustentabilidade e a circulação de
+            discos de vinil entre colecionadores.
+          </p>
+        </div>
+      </div>
+
+      <div class="rodape-final">
+        <p>© 2026 Lado B. Todos os direitos reservados.</p>
+
+        <p>Feito por amantes da música.</p>
+      </div>
+    </footer>
+
+    <script>
+      const NUMERO_WHATSAPP = "5540028922";
+
+      const formulario = document.getElementById("form-contato");
+
+      formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        const dados = new FormData(formulario);
+
+        const mensagem =
+          "Olá, Lado B! Meu nome é " +
+          dados.get("nome") +
+          ".\n" +
+          "Assunto: " +
+          dados.get("assunto") +
+          "\n" +
+          "E-mail: " +
+          dados.get("email") +
+          "\n\n" +
+          dados.get("mensagem");
+
+        window.location.href =
+          "https://wa.me/" +
+          NUMERO_WHATSAPP +
+          "?text=" +
+          encodeURIComponent(mensagem);
+      });
+    </script>
+  </body>
+</html>
