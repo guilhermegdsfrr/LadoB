@@ -80,7 +80,7 @@ a {
 
 .botao {
     display: inline-block;
-    background-color: #a46d35;
+    background-color: #b93c0A;
     color: white;
     padding: 15px 25px;
     border-radius: 4px;
@@ -88,7 +88,7 @@ a {
 }
 
 .botao:hover {
-    background-color: #78502b;
+    background-color: #812e0d;
     transform: translateY(-3px);
 }
 

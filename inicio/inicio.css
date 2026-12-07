@@ -81,7 +81,7 @@
     margin: auto;
     color: #665b50;
     line-height: 1.8;
-    font-size: 21px;
+    font-size: 18px;
 }
 
 
@@ -96,6 +96,7 @@
 .servico {
     background-color: #fffaf2;
     border-radius: 10px;
+    border-bottom: 4px solid #b93c0a;
     flex: 1;
     max-width: 350px;
     overflow: hidden;
