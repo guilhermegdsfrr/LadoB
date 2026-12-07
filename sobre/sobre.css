@@ -5,7 +5,7 @@
     --fundo: #f4efe6;
     --creme: #fffaf2;
     --bege: #e9dfce;
-    --marrom-escuro: #49392c;
+    --marrom-escuro: #f4efe6;
     --marrom-nav: #29241f;
     --marrom-titulo: #b3aaa2;
     --marrom-texto: #b8b0a9;
@@ -127,13 +127,13 @@ a {
 .Sobre-linha {
     width: 210px;
     height: 3px;
-    background-color: #d6a75d;
+    background-color: #B93C0A;
     margin-bottom: 25px;
 }
 
 .subtitulo {
     display: block;
-    color: var(--dourado-claro);
+    color: #B93C0A;
 
     font-size: 14px;
     font-weight: bold;
@@ -144,7 +144,7 @@ a {
 
 .sobre-apresentacao h2 {
     font-size: 44px;
-    color: var(--creme);
+    color: #0b0700;
     margin-bottom: 25px;
 }
 
@@ -154,7 +154,7 @@ a {
     text-align: left;
     font-size: 19px;
     line-height: 1.8;
-    color: var(--bege);
+    color: #0b0700;
 }
 /* APRESENTAçao dicso */
 .apresentacao-layout {
