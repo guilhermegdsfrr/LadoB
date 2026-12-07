@@ -1,6 +1,4 @@
-/* =================================
-   PÁGINA DE CONTATO
-================================= */
+
 
 /* ---------- Largura e margens laterais da página ---------- */
 
@@ -90,7 +88,7 @@
 
 .contato-capa {
     background-color: #fff9f0;
-    border-top: 6px solid #d4a24c;
+    border-bottom: 4px solid #b93c0a;
     border-radius: 12px;
     padding: 32px 30px 36px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
