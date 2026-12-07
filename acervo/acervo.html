@@ -14,7 +14,7 @@
         <div class="container topo-conteudo">
             <a class="logo" href="../inicio/inicio.html" aria-label="LadoB - Início">
                 <div class="imagem1">
-                    <img src="../logo.png" alt="">
+                    <img src="./imagens/logo.png" alt="">
                 </div>
                 <h1>LadoB</h1>
             </a>
@@ -41,13 +41,17 @@
         <section id="acervo" class="container">
             <h2>Acervo</h2>
 
-            <!-- Cadastro -->
-            <details class="cadastro-produto">
-                <summary>Adicionar novo produto</summary>
+            <!-- Envio para análise -->
+            <details class="cadastro-produto" id="cadastro-produto">
+                <summary>Enviar produto para análise da equipe LadoB</summary>
                 <form id="form-produto" class="form-produto">
                     <label>
-                        Nome
-                        <input type="text" name="nome" required>
+                        Nome do produto
+                        <input type="text" name="nome" placeholder="Ex.: Abbey Road" required>
+                    </label>
+                    <label>
+                        Contato
+                        <input type="text" name="contato" placeholder="WhatsApp ou e-mail" required>
                     </label>
                     <label>
                         Categoria
@@ -67,43 +71,20 @@
                         </select>
                     </label>
                     <label>
-                        Preço
-                        <input type="number" name="preco" min="0" step="0.01" required>
-                    </label>
-                    <label>
-                        Ano de lançamento
-                        <input type="number" name="lancamento" min="1900" max="2099" required>
-                    </label>
-                    <label>
-                        Estado
-                        <select name="estado" required>
-                            <option value="Novo">Novo</option>
-                            <option value="Usado">Usado</option>
-                        </select>
-                    </label>
-                    <label>
-                        Conservação
-                        <select name="conservacao" required>
-                            <option value="Excelente">Excelente</option>
-                            <option value="Muito bom">Muito bom</option>
-                            <option value="Bom">Bom</option>
-                            <option value="Regular">Regular</option>
-                        </select>
-                    </label>
-                    <label>
-                        Caminho da imagem ou link
-                        <input type="text" name="imagem" value="../disco.png">
+                        Valor
+                        <input type="number" name="valor" min="0" step="0.01" placeholder="Ex.: 89.90" required>
                     </label>
                     <label class="campo-descricao">
-                        Descrição
-                        <textarea name="descricao" rows="3" required></textarea>
+                        Informações
+                        <textarea name="descricao" rows="3" placeholder="Informe o estado e outras informações do disco" required></textarea>
                     </label>
                     <div class="form-produto-acoes">
-                        <button type="submit" class="botao">Salvar produto</button>
-                        <button type="button" class="botao botao-secundario" id="limpar-produtos">Limpar adicionados</button>
+                        <button type="submit" class="botao">Enviar para análise</button>
                     </div>
+                    <p id="mensagem-envio" class="mensagem-envio" role="status" aria-live="polite"></p>
                 </form>
             </details>
+            <p id="mensagem-confirmacao" class="mensagem-confirmacao" role="status" aria-live="polite"></p>
 
             <!-- Filtros -->
             <nav class="categorias" aria-label="Categorias do acervo">
@@ -120,7 +101,7 @@
                 <div class="produtos">
                     <!-- Produto -->
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de rock">
+                        <img src="./imagens/disco.png" alt="LP de rock">
                         <span class="tipo-produto">LP</span>
                         <h3>Rock Clássico</h3>
                         <p>Álbum raro em vinil, capa original e bom estado.</p>
@@ -135,7 +116,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de rock">
+                        <img src="./imagens/disco.png" alt="CD de rock">
                         <span class="tipo-produto">CD</span>
                         <h3>Rock Nacional</h3>
                         <p>CD original com encarte completo e excelente conservação.</p>
@@ -150,7 +131,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de rock alternativo">
+                        <img src="./imagens/disco.png" alt="LP de rock alternativo">
                         <span class="tipo-produto">LP</span>
                         <h3>Rock Alternativo</h3>
                         <p>Disco para colecionadores, edição importada e lacrada.</p>
@@ -165,7 +146,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de rock independente">
+                        <img src="./imagens/disco.png" alt="CD de rock independente">
                         <span class="tipo-produto">CD</span>
                         <h3>Noites Elétricas</h3>
                         <p>Seleção de rock independente com encarte ilustrado.</p>
@@ -187,7 +168,7 @@
                 <h2 id="titulo-mpb">MPB</h2>
                 <div class="produtos">
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de MPB">
+                        <img src="./imagens/disco.png" alt="LP de MPB">
                         <span class="tipo-produto">LP</span>
                         <h3>MPB Essencial</h3>
                         <p>Coletânea em vinil com grandes nomes da música brasileira.</p>
@@ -202,7 +183,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de MPB">
+                        <img src="./imagens/disco.png" alt="CD de MPB">
                         <span class="tipo-produto">CD</span>
                         <h3>MPB Acústica</h3>
                         <p>CD original com arranjos acústicos e encarte completo.</p>
@@ -217,7 +198,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de MPB">
+                        <img src="./imagens/disco.png" alt="LP de MPB">
                         <span class="tipo-produto">LP</span>
                         <h3>MPB Brasil</h3>
                         <p>Disco clássico em ótima audição e capa preservada.</p>
@@ -232,7 +213,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de canções brasileiras">
+                        <img src="./imagens/disco.png" alt="CD de canções brasileiras">
                         <span class="tipo-produto">CD</span>
                         <h3>Cantos do Brasil</h3>
                         <p>Canções brasileiras em gravação remasterizada.</p>
@@ -254,7 +235,7 @@
                 <h2 id="titulo-classica">Clássica</h2>
                 <div class="produtos">
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de música clássica">
+                        <img src="./imagens/disco.png" alt="LP de música clássica">
                         <span class="tipo-produto">LP</span>
                         <h3>Sinfonias</h3>
                         <p>Disco duplo com uma seleção de grandes sinfonias.</p>
@@ -269,7 +250,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de música clássica">
+                        <img src="./imagens/disco.png" alt="CD de música clássica">
                         <span class="tipo-produto">CD</span>
                         <h3>Concertos</h3>
                         <p>CD remasterizado com peças para piano e orquestra.</p>
@@ -284,7 +265,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de ópera">
+                        <img src="./imagens/disco.png" alt="LP de ópera">
                         <span class="tipo-produto">LP</span>
                         <h3>Árias e Ópera</h3>
                         <p>LP com interpretações clássicas e capa ilustrada.</p>
@@ -299,7 +280,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de música clássica para piano">
+                        <img src="./imagens/disco.png" alt="CD de música clássica para piano">
                         <span class="tipo-produto">CD</span>
                         <h3>Noturnos para Piano</h3>
                         <p>Interpretações intimistas de obras para piano solo.</p>
@@ -321,7 +302,7 @@
                 <h2 id="titulo-jazz">Jazz</h2>
                 <div class="produtos">
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de jazz">
+                        <img src="./imagens/disco.png" alt="LP de jazz">
                         <span class="tipo-produto">LP</span>
                         <h3>Jazz Tradicional</h3>
                         <p>Vinil clássico com gravação histórica e ótimo estado.</p>
@@ -336,7 +317,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de jazz">
+                        <img src="./imagens/disco.png" alt="CD de jazz">
                         <span class="tipo-produto">CD</span>
                         <h3>Jazz Moderno</h3>
                         <p>CD com músicos contemporâneos e encarte original.</p>
@@ -351,7 +332,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de bossa jazz">
+                        <img src="./imagens/disco.png" alt="LP de bossa jazz">
                         <span class="tipo-produto">LP</span>
                         <h3>Bossa Jazz</h3>
                         <p>LP importado reunindo ritmos de jazz e bossa nova.</p>
@@ -366,7 +347,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de jazz instrumental">
+                        <img src="./imagens/disco.png" alt="CD de jazz instrumental">
                         <span class="tipo-produto">CD</span>
                         <h3>Improviso ao Entardecer</h3>
                         <p>Gravação instrumental com piano, baixo e bateria.</p>
@@ -388,7 +369,7 @@
                 <h2 id="titulo-samba">Samba</h2>
                 <div class="produtos">
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de samba">
+                        <img src="./imagens/disco.png" alt="LP de samba">
                         <span class="tipo-produto">LP</span>
                         <h3>Samba de Raiz</h3>
                         <p>Vinil com sambas tradicionais e gravação original.</p>
@@ -403,7 +384,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de samba">
+                        <img src="./imagens/disco.png" alt="CD de samba">
                         <span class="tipo-produto">CD</span>
                         <h3>Samba Cantado</h3>
                         <p>CD nacional em excelente estado com encarte.</p>
@@ -418,7 +399,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de samba moderno">
+                        <img src="./imagens/disco.png" alt="LP de samba moderno">
                         <span class="tipo-produto">LP</span>
                         <h3>Samba Contemporâneo</h3>
                         <p>Disco recente com produção independente e capa especial.</p>
@@ -433,7 +414,7 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de samba de roda">
+                        <img src="./imagens/disco.png" alt="CD de samba de roda">
                         <span class="tipo-produto">CD</span>
                         <h3>Roda de Domingo</h3>
                         <p>Sambas de roda gravados ao vivo em uma tarde especial.</p>
@@ -486,149 +467,32 @@
     </footer>
 
     <!-- Filtros -->
+    <script src="./acervo-filtros.js"></script>
+
+    <!-- ENVIO DE FORMULARIO -->
     <script>
-        const linksCategorias = document.querySelectorAll('.categorias a');
-        const secoesCategorias = document.querySelectorAll('.categoria-produtos');
-
-        function atualizarCategoriaAtiva() {
-            const categoriaAtual = window.location.hash;
-            const hashesCategorias = new Set(
-                Array.from(secoesCategorias, (secao) => `#${secao.id}`)
-            );
-            const filtroAtivo = hashesCategorias.has(categoriaAtual);
-
-            linksCategorias.forEach((link) => {
-                link.classList.toggle('categoria-ativa', filtroAtivo && link.hash === categoriaAtual);
-            });
-
-            secoesCategorias.forEach((secao) => {
-                secao.hidden = filtroAtivo && `#${secao.id}` !== categoriaAtual;
-            });
-        }
-
-        linksCategorias.forEach((link) => {
-            link.addEventListener('click', (evento) => {
-                evento.preventDefault();
-
-                const categoriaSelecionada = link.hash;
-                const categoriaAtual = window.location.hash;
-
-                if (categoriaAtual === categoriaSelecionada) {
-                    history.pushState(null, '', window.location.pathname);
-                    document.querySelector('#acervo')?.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                    history.pushState(null, '', categoriaSelecionada);
-                    document.querySelector(categoriaSelecionada)?.scrollIntoView({ behavior: 'smooth' });
-                }
-
-                atualizarCategoriaAtiva();
-            });
-        });
-
-        window.addEventListener('hashchange', atualizarCategoriaAtiva);
-        window.addEventListener('popstate', atualizarCategoriaAtiva);
-        atualizarCategoriaAtiva();
-
-        const chaveProdutos = 'ladoB-produtos-adicionados';
         const formProduto = document.querySelector('#form-produto');
-        const botaoLimparProdutos = document.querySelector('#limpar-produtos');
-
-        function lerProdutos() {
-            return JSON.parse(localStorage.getItem(chaveProdutos) || '[]');
-        }
-
-        function criarCardProduto(produto) {
-            const artigo = document.createElement('article');
-            artigo.className = 'produto';
-
-            const imagem = document.createElement('img');
-            imagem.src = produto.imagem;
-            imagem.alt = `${produto.formato} de ${produto.nome}`;
-
-            const formato = document.createElement('span');
-            formato.className = 'tipo-produto';
-            formato.textContent = produto.formato;
-
-            const titulo = document.createElement('h3');
-            titulo.textContent = produto.nome;
-
-            const descricao = document.createElement('p');
-            descricao.textContent = produto.descricao;
-
-            const detalhes = document.createElement('dl');
-            detalhes.className = 'detalhes-card';
-
-            [
-                ['Lançamento', produto.lancamento],
-                ['Estado', produto.estado],
-                ['Conservação', produto.conservacao]
-            ].forEach(([rotulo, valor]) => {
-                const item = document.createElement('div');
-                const termo = document.createElement('dt');
-                const descricaoValor = document.createElement('dd');
-                termo.textContent = rotulo;
-                descricaoValor.textContent = valor;
-                item.append(termo, descricaoValor);
-                detalhes.append(item);
-            });
-
-            const rodape = document.createElement('div');
-            rodape.className = 'produto-rodape';
-
-            const preco = document.createElement('span');
-            preco.className = 'preço';
-            preco.textContent = `R$ ${Number(produto.preco).toLocaleString('pt-BR', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            })}`;
-
-            const interesse = document.createElement('a');
-            interesse.className = 'botao';
-            interesse.href = 'https://api.whatsapp.com/send?phone=5511999999999';
-            interesse.target = '_blank';
-            interesse.rel = 'noopener';
-            interesse.textContent = 'Tenho interesse';
-
-            rodape.append(preco, interesse);
-            artigo.append(imagem, formato, titulo, descricao, detalhes, rodape);
-
-            return artigo;
-        }
-
-        function mostrarProdutosAdicionados() {
-            document.querySelectorAll('[data-produto-adicionado]').forEach((produto) => produto.remove());
-
-            lerProdutos().forEach((produto) => {
-                const secao = document.querySelector(`#${produto.categoria} .produtos`);
-                if (secao) {
-                    const card = criarCardProduto(produto);
-                    card.dataset.produtoAdicionado = 'true';
-                    secao.append(card);
-                }
-            });
-        }
+        const cadastroProduto = document.querySelector('#cadastro-produto');
+        const mensagemConfirmacao = document.querySelector('#mensagem-confirmacao');
+        let tempoConfirmacao;
 
         formProduto.addEventListener('submit', (evento) => {
             evento.preventDefault();
 
-            const dados = new FormData(formProduto);
-            const novoProduto = Object.fromEntries(dados.entries());
-            const produtos = lerProdutos();
+            // Neste projeto, o envio é demonstrado apenas na interface.
+            const dadosProduto = new FormData(formProduto);
+            const nomeProduto = dadosProduto.get('nome');
 
-            produtos.push(novoProduto);
-            localStorage.setItem(chaveProdutos, JSON.stringify(produtos));
             formProduto.reset();
-            formProduto.querySelector('[name="imagem"]').value = '../disco.png';
-            mostrarProdutosAdicionados();
-            document.querySelector(`#${novoProduto.categoria}`).scrollIntoView({ behavior: 'smooth' });
-        });
+            cadastroProduto.removeAttribute('open');
+            mensagemConfirmacao.textContent =
+                `Obrigado! "${nomeProduto}" foi enviado para análise da equipe LadoB.`;
 
-        botaoLimparProdutos.addEventListener('click', () => {
-            localStorage.removeItem(chaveProdutos);
-            mostrarProdutosAdicionados();
+            clearTimeout(tempoConfirmacao);
+            tempoConfirmacao = setTimeout(() => {
+                mensagemConfirmacao.textContent = '';
+            }, 5000);
         });
-
-        mostrarProdutosAdicionados();
     </script>
 </body>
 
