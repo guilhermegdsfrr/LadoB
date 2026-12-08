@@ -22,9 +22,6 @@ a {
     background-color: #29241f;
     color: #f4efe6;
     padding: 24px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 }
 
 /* Menu */
@@ -69,16 +66,8 @@ a {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
-/* Imagem */
-.imagem1 {
-    order: -1;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-shrink: 0;
-}
-
-.imagem1 img {
+/* Marca do site */
+.logo-imagem {
     width: 65px;
     height: 65px;
     object-fit: contain;
@@ -170,15 +159,8 @@ a {
     gap: 24px;
 }
 
-.marca {
-    color: #d6a75d;
-    font-size: 27px;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-}
-
 /* Apresentação */
 .apresentacao {
-    margin: 0;
     padding: 64px 24px;
     background-color: #e9dfd0;
     text-align: center;
@@ -198,10 +180,6 @@ a {
 
 /* Acervo */
 #acervo {
-    width: calc(100% - 10%);
-    max-width: none;
-    margin-left: 5%;
-    margin-right: 5%;
     padding-top: 48px;
     padding-bottom: 48px;
 }
@@ -212,46 +190,22 @@ a {
     font-size: 30px;
 }
 
-/* Filtros */
-.categorias {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 34px;
-}
-
-.categorias a {
-    padding: 12px 18px;
-    border: 1px solid #a46d35;
-    border-radius: 999px;
-    color: #78502b;
-    background-color: #f4efe6;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.categorias a:hover,
-.categorias .categoria-ativa {
-    background-color: #a46d35;
-    color: white;
-}
-
-/* Envio para análise */
-.cadastro-produto {
-    margin-bottom: 34px;
+/* Formulário visual de cadastro */
+.cadastro-disco {
+    margin-bottom: 28px;
     border: 1px solid #d6a75d;
     border-radius: 8px;
     background-color: white;
 }
 
-.cadastro-produto summary {
-    padding: 16px 18px;
+.cadastro-disco summary {
+    padding: 14px 18px;
     color: #78502b;
     font-weight: bold;
     cursor: pointer;
 }
 
-.form-produto {
+.formulario-disco {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
@@ -259,7 +213,12 @@ a {
     border-top: 1px solid #e9dfd0;
 }
 
-.form-produto label {
+.campo-descricao,
+.formulario-disco-acoes {
+    grid-column: 1 / -1;
+}
+
+.formulario-disco label {
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -268,9 +227,9 @@ a {
     font-weight: bold;
 }
 
-.form-produto input,
-.form-produto select,
-.form-produto textarea {
+.formulario-disco input,
+.formulario-disco select,
+.formulario-disco textarea {
     width: 100%;
     border: 1px solid #c7bdb0;
     border-radius: 4px;
@@ -280,41 +239,62 @@ a {
     font: inherit;
 }
 
-.campo-descricao,
-.form-produto-acoes {
-    grid-column: 1 / -1;
+.formulario-disco textarea {
+    resize: vertical;
 }
 
-.form-produto-acoes {
-    display: flex;
-    gap: 10px;
-}
-
-.form-produto-acoes button {
-    border: none;
-    cursor: pointer;
+.formulario-disco-acoes button {
+    border: 0;
     font: inherit;
+    cursor: pointer;
 }
 
-.mensagem-envio {
-    grid-column: 1 / -1;
-    min-height: 20px;
-    color: #78502b;
-    font-weight: bold;
-}
-
-.mensagem-confirmacao {
-    margin-bottom: 34px;
-    padding: 16px 18px;
+/* Confirmação temporária após o envio visual */
+.mensagem-formulario {
+    margin: -14px 0 28px;
+    padding: 14px 18px;
     border: 1px solid #d6a75d;
     border-radius: 8px;
-    background-color: #fff;
+    background-color: white;
     color: #78502b;
+    font-size: 14px;
     font-weight: bold;
 }
 
-.mensagem-confirmacao:empty {
+.mensagem-formulario:empty {
     display: none;
+}
+
+/* Filtros */
+.categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 34px;
+}
+
+.categorias a,
+.categorias button {
+    padding: 12px 18px;
+    border: 1px solid #a46d35;
+    border-radius: 999px;
+    color: #78502b;
+    background-color: #f4efe6;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.categorias button {
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.categorias a:hover,
+.categorias button:hover,
+.categorias .categoria-ativa {
+    background-color: #a46d35;
+    color: white;
 }
 
 /* Categorias */
@@ -336,29 +316,30 @@ a {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-    max-width: 100%;
-    box-sizing: border-box;
     padding: 0 8px;
-    margin-bottom: 40px;
 }
 
 /* Cards */
 .produto {
-    position: relative;
+    display: flex;
+    flex-direction: column;
     background-color: white;
     padding: 12px;
     border-radius: 10px;
 }
 
 .produto img {
+    display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: 4px;
 }
 
 /* Tipo */
 .tipo-produto {
     display: inline-block;
+    align-self: flex-start;
     margin: 12px 0 8px;
     padding: 5px 9px;
     border-radius: 999px;
@@ -413,27 +394,32 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
+    margin-top: auto;
 }
 
 .preço {
     color: #30271f;
     font-size: 15px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .produto .botao {
-    padding: 10px 12px;
-    font-size: 14px;
+    padding: 10px 8px;
+    font-size: 13px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+    .produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 850px) {
     /* Responsivo */
-    .topo {
-        flex-direction: column;
-        gap: 20px;
-    }
-
     .menu {
         flex-wrap: wrap;
         justify-content: center;
@@ -446,10 +432,6 @@ a {
     .rodape-final {
         flex-direction: column;
         text-align: center;
-    }
-
-    .produtos {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -467,6 +449,10 @@ a {
         justify-content: center;
     }
 
+    .formulario-disco {
+        grid-template-columns: 1fr;
+    }
+
     .apresentacao {
         padding: 48px 18px;
     }
@@ -475,17 +461,4 @@ a {
         grid-template-columns: 1fr;
     }
 
-    .form-produto {
-        grid-template-columns: 1fr;
-    }
-
-    .campo-descricao,
-    .form-produto-acoes,
-    .mensagem-envio {
-        grid-column: auto;
-    }
-
-    .form-produto-acoes {
-        flex-direction: column;
-    }
 }
