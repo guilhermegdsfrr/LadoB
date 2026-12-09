@@ -17,6 +17,8 @@ a {
     text-decoration: none;
 }
 
+/* Topo */
+
 /* Aqui eu formato a faixa superior da página. */
 .topo {
     background-color: #29241f;
@@ -95,6 +97,8 @@ a {
     transform: translateY(-3px);
 }
 
+/* Rodapé */
+
 /* Aqui eu defino as cores e os espaços da área do rodapé. */
 .rodape {
     background-color: #29241f;
@@ -159,6 +163,8 @@ a {
     font-size: 13px;
 }
 
+/* Estrutura e apresentação */
+
 /* Eu centralizo o conteúdo e limito a largura máxima da página. */
 .container {
     width: min(100% - 40px, 1200px);
@@ -207,6 +213,8 @@ a {
     color: #30271f;
     font-size: 30px;
 }
+
+/* Formulário */
 
 /* Aqui eu formato o painel que contém o formulário de cadastro. */
 .cadastro-disco {
@@ -291,6 +299,8 @@ a {
     display: none;
 }
 
+/* Filtros */
+
 /* Aqui eu organizo os filtros em linha e permito que quebrem de linha. */
 .categorias {
     display: flex;
@@ -326,6 +336,8 @@ a {
     color: white;
 }
 
+/* Categorias */
+
 /* Aqui eu separo visualmente as categorias e ajusto a posição de rolagem. */
 .categoria-produtos {
     scroll-margin-top: 24px;
@@ -340,6 +352,8 @@ a {
     color: #30271f;
     font-size: 27px;
 }
+
+/* Cards dos discos */
 
 /* Aqui eu organizo os produtos em uma grade de quatro colunas. */
 .produtos {
@@ -449,6 +463,8 @@ a {
     text-align: center;
     white-space: nowrap;
 }
+
+/* Responsividade */
 
 /* Em telas médias, eu reduzo a grade de produtos para duas colunas. */
 @media (max-width: 1000px) {

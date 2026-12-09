@@ -1,8 +1,9 @@
-<!-- Eu declaro que este documento usa HTML e que seu conteúdo está em português do Brasil. -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
+    <!-- Configuração da página -->
+
     <!-- Aqui eu configuro a codificação, a adaptação para celulares, o título e o CSS da página. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,8 @@
 </head>
 
 <body>
+    <!-- Topo -->
+
     <!-- Este cabeçalho reúne a marca do site e os links para as outras páginas. -->
     <header class="topo">
         <div class="container topo-conteudo">
@@ -33,6 +36,8 @@
 
     <!-- Dentro do conteúdo principal ficam a apresentação, o formulário, os filtros e os discos. -->
     <main>
+        <!-- Apresentação -->
+
         <!-- Esta área apresenta o acervo e oferece um atalho para chegar até ele. -->
         <section class="apresentacao">
             <h1>Encontre seu próximo disco</h1>
@@ -40,9 +45,13 @@
             <a href="#acervo" class="botao">Explorar o acervo</a>
         </section>
 
+        <!-- Acervo -->
+        
         <!-- Esta seção agrupa o formulário, os filtros e todas as categorias de discos. -->
         <section id="acervo" class="container">
             <h2>Acervo</h2>
+
+            <!-- Envio de formulário -->
 
             <!-- O elemento details permite abrir e fechar o formulário pelo título abaixo. -->
             <details class="cadastro-disco">
@@ -102,6 +111,8 @@
             <!-- O JavaScript preenche este espaço com a mensagem temporária do formulário. -->
             <p id="mensagem-formulario" class="mensagem-formulario" role="status" aria-live="polite"></p>
 
+            <!-- Filtros -->
+
             <!-- Estes links filtram as categorias; o botão mostra todos os discos novamente. -->
             <nav class="categorias" aria-label="Categorias do acervo">
                 <a href="#rock">Rock</a>
@@ -111,6 +122,8 @@
                 <a href="#samba">Samba</a>
                 <button class="limpar-filtros" type="button">Remover filtros</button>
             </nav>
+
+            <!-- Categoria: Rock -->
 
             <!-- Esta seção contém os discos da categoria Rock. -->
             <section class="categoria-produtos" id="rock" aria-labelledby="titulo-rock">
@@ -180,6 +193,8 @@
                 </div>
             </section>
 
+            <!-- Categoria: MPB -->
+
             <!-- Esta seção contém os discos de MPB, usando o mesmo formato de cartão. -->
             <section class="categoria-produtos" id="mpb" aria-labelledby="titulo-mpb">
                 <h2 id="titulo-mpb">MPB</h2>
@@ -246,6 +261,8 @@
                     </article>
                 </div>
             </section>
+
+            <!-- Categoria: Clássica -->
 
             <!-- Esta seção contém os discos de música clássica. -->
             <section class="categoria-produtos" id="classica" aria-labelledby="titulo-classica">
@@ -314,6 +331,8 @@
                 </div>
             </section>
 
+            <!-- Categoria: Jazz -->
+
             <!-- Esta seção contém os discos de Jazz. -->
             <section class="categoria-produtos" id="jazz" aria-labelledby="titulo-jazz">
                 <h2 id="titulo-jazz">Jazz</h2>
@@ -380,6 +399,8 @@
                     </article>
                 </div>
             </section>
+
+            <!-- Categoria: Samba -->
 
             <!-- Esta seção contém os discos de Samba. -->
             <section class="categoria-produtos" id="samba" aria-labelledby="titulo-samba">
@@ -450,6 +471,8 @@
         </section>
     </main>
 
+    <!-- Rodapé -->
+
     <!-- O rodapé reúne informações sobre o site e links de navegação. -->
     <footer class="rodape">
         <div class="rodape-conteudo">
@@ -480,6 +503,8 @@
             <span>Música para compartilhar</span>
         </div>
     </footer>
+
+    <!-- Scripts do acervo -->
 
     <!-- Estes arquivos JavaScript controlam os filtros e a mensagem do formulário. -->
     <script src="./acervo-filtros.js"></script>
