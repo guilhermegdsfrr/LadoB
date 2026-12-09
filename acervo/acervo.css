@@ -1,47 +1,49 @@
-/* Reset */
+/* Aqui eu removo os espaçamentos padrão e facilito o cálculo dos tamanhos. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Geral */
+/* Aqui eu defino a fonte, o fundo e a cor principal da página. */
 body {
     font-family: Arial, sans-serif;
     background-color: #f4efe6;
     color: #30271f;
 }
 
-/* Links */
+/* Eu retiro o sublinhado padrão dos links. */
 a {
     text-decoration: none;
 }
 
-/* Cabeçalho */
+/* Aqui eu formato a faixa superior da página. */
 .topo {
     background-color: #29241f;
     color: #f4efe6;
     padding: 24px 5%;
 }
 
-/* Menu */
+/* Eu organizo os links do menu em uma linha com espaço entre eles. */
 .menu {
     display: flex;
     gap: 25px;
 }
 
+/* Aqui eu defino a aparência dos links do menu e o efeito ao passar o mouse. */
 .menu a {
     color: #f4efe6;
     font-size: 15px;
     transition: 0.3s;
 }
 
+/* Eu destaco o link do menu quando ele está ativo ou recebe o cursor. */
 .menu a:hover,
 .menu .ativo {
     color: #d6a75d;
 }
 
-/* Logo */
+/* Eu alinho a marca e o nome do site lado a lado. */
 .logo {
     display: flex;
     align-items: center;
@@ -51,22 +53,25 @@ a {
     transition: opacity 0.2s ease;
 }
 
+/* Eu reduzo um pouco a opacidade da marca quando o cursor passa sobre ela. */
 .logo:hover {
     opacity: 0.8;
 }
 
+/* Eu mostro um contorno visível quando a marca recebe foco pelo teclado. */
 .logo:focus-visible {
     outline: 2px solid #d6a75d;
     outline-offset: 4px;
 }
 
+/* Aqui eu ajusto o tamanho, a cor e a fonte do nome do site. */
 .logo h1 {
     font-size: 27px;
     color: #d6a75d;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
-/* Marca do site */
+/* Eu defino o tamanho da imagem da marca e mantenho suas proporções. */
 .logo-imagem {
     width: 65px;
     height: 65px;
@@ -74,7 +79,7 @@ a {
     display: block;
 }
 
-/* Botões */
+/* Aqui eu formato os botões principais do site. */
 .botao {
     display: inline-block;
     background-color: #a46d35;
@@ -84,18 +89,20 @@ a {
     transition: 0.3s;
 }
 
+/* Eu mudo a cor e levanto o botão ao passar o cursor. */
 .botao:hover {
     background-color: #78502b;
     transform: translateY(-3px);
 }
 
-/* Rodapé */
+/* Aqui eu defino as cores e os espaços da área do rodapé. */
 .rodape {
     background-color: #29241f;
     color: #f4efe6;
     padding: 55px 10% 20px;
 }
 
+/* Eu distribuo as áreas do rodapé em uma linha. */
 .rodape-conteudo {
     display: flex;
     justify-content: space-between;
@@ -103,38 +110,45 @@ a {
     padding-bottom: 40px;
 }
 
+/* Aqui eu destaco o nome do site no rodapé. */
 .rodape-logo h2 {
     color: #d6a75d;
     margin-bottom: 15px;
     font-size: 27px;
 }
 
+/* Eu destaco os títulos das colunas do rodapé. */
 .rodape-conteudo h3 {
     color: #d6a75d;
     margin-bottom: 18px;
 }
 
+/* Aqui eu ajusto a cor, largura e espaçamento dos textos do rodapé. */
 .rodape-conteudo p {
     color: #c7bdb0;
     line-height: 1.7;
     max-width: 300px;
 }
 
+/* Eu organizo os links do rodapé em uma coluna. */
 .rodape-links {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
+/* Aqui eu defino a aparência dos links do rodapé. */
 .rodape-links a {
     color: #c7bdb0;
     transition: 0.3s;
 }
 
+/* Eu realço o link do rodapé quando o cursor passa sobre ele. */
 .rodape-links a:hover {
     color: #d6a75d;
 }
 
+/* Aqui eu organizo a linha final do rodapé e separo seu conteúdo. */
 .rodape-final {
     border-top: 1px solid #51483e;
     padding-top: 20px;
@@ -145,12 +159,13 @@ a {
     font-size: 13px;
 }
 
-/* Container */
+/* Eu centralizo o conteúdo e limito a largura máxima da página. */
 .container {
     width: min(100% - 40px, 1200px);
     margin: 0 auto;
 }
 
+/* Aqui eu alinho o conteúdo do cabeçalho e separo logo e menu. */
 .topo-conteudo {
     width: 100%;
     display: flex;
@@ -159,38 +174,41 @@ a {
     gap: 24px;
 }
 
-/* Apresentação */
+/* Eu formato a área de apresentação com espaço, fundo e texto centralizado. */
 .apresentacao {
     padding: 64px 24px;
     background-color: #e9dfd0;
     text-align: center;
 }
 
+/* Aqui eu ajusto o título principal da apresentação. */
 .apresentacao h1 {
     margin-bottom: 12px;
     color: #30271f;
     font-size: clamp(30px, 5vw, 44px);
 }
 
+/* Eu formato o texto que acompanha o título da apresentação. */
 .apresentacao p {
     margin-bottom: 26px;
     color: #66594a;
     font-size: 18px;
 }
 
-/* Acervo */
+/* Aqui eu adiciono espaço acima e abaixo da área do acervo. */
 #acervo {
     padding-top: 48px;
     padding-bottom: 48px;
 }
 
+/* Eu destaco o título principal do acervo. */
 #acervo > h2 {
     margin-bottom: 22px;
     color: #30271f;
     font-size: 30px;
 }
 
-/* Formulário visual de cadastro */
+/* Aqui eu formato o painel que contém o formulário de cadastro. */
 .cadastro-disco {
     margin-bottom: 28px;
     border: 1px solid #d6a75d;
@@ -198,6 +216,7 @@ a {
     background-color: white;
 }
 
+/* Eu mostro que o título do formulário pode ser clicado para abrir ou fechar. */
 .cadastro-disco summary {
     padding: 14px 18px;
     color: #78502b;
@@ -205,6 +224,7 @@ a {
     cursor: pointer;
 }
 
+/* Eu distribuo os campos do formulário em duas colunas. */
 .formulario-disco {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -213,11 +233,13 @@ a {
     border-top: 1px solid #e9dfd0;
 }
 
+/* Eu faço a descrição e os botões ocuparem a largura das duas colunas. */
 .campo-descricao,
 .formulario-disco-acoes {
     grid-column: 1 / -1;
 }
 
+/* Aqui eu organizo cada rótulo e campo do formulário em uma coluna. */
 .formulario-disco label {
     display: flex;
     flex-direction: column;
@@ -227,8 +249,10 @@ a {
     font-weight: bold;
 }
 
+/* Eu padronizo largura, borda, espaço interno e cores dos campos. */
 .formulario-disco input,
 .formulario-disco select,
+/* Eu permito redimensionar a descrição apenas na vertical. */
 .formulario-disco textarea {
     width: 100%;
     border: 1px solid #c7bdb0;
@@ -243,13 +267,14 @@ a {
     resize: vertical;
 }
 
+/* Aqui eu retiro a borda padrão do botão e mostro que ele é clicável. */
 .formulario-disco-acoes button {
     border: 0;
     font: inherit;
     cursor: pointer;
 }
 
-/* Confirmação temporária após o envio visual */
+/* Eu formato a mensagem exibida depois do envio do formulário. */
 .mensagem-formulario {
     margin: -14px 0 28px;
     padding: 14px 18px;
@@ -261,11 +286,12 @@ a {
     font-weight: bold;
 }
 
+/* Eu escondo a mensagem enquanto ela não tem conteúdo. */
 .mensagem-formulario:empty {
     display: none;
 }
 
-/* Filtros */
+/* Aqui eu organizo os filtros em linha e permito que quebrem de linha. */
 .categorias {
     display: flex;
     flex-wrap: wrap;
@@ -273,7 +299,9 @@ a {
     margin-bottom: 34px;
 }
 
+/* Eu dou aparência de botão aos links e ao botão dos filtros. */
 .categorias a,
+/* Aqui eu ajusto o cursor e a fonte do botão de filtros. */
 .categorias button {
     padding: 12px 18px;
     border: 1px solid #a46d35;
@@ -290,6 +318,7 @@ a {
     cursor: pointer;
 }
 
+/* Eu destaco o filtro ativo e os controles quando o cursor passa por eles. */
 .categorias a:hover,
 .categorias button:hover,
 .categorias .categoria-ativa {
@@ -297,12 +326,13 @@ a {
     color: white;
 }
 
-/* Categorias */
+/* Aqui eu separo visualmente as categorias e ajusto a posição de rolagem. */
 .categoria-produtos {
     scroll-margin-top: 24px;
     margin-bottom: 44px;
 }
 
+/* Eu formato o título de cada categoria e adiciono uma linha de destaque. */
 .categoria-produtos > h2 {
     margin-bottom: 16px;
     padding-bottom: 10px;
@@ -311,7 +341,7 @@ a {
     font-size: 27px;
 }
 
-/* Produtos */
+/* Aqui eu organizo os produtos em uma grade de quatro colunas. */
 .produtos {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -319,7 +349,7 @@ a {
     padding: 0 8px;
 }
 
-/* Cards */
+/* Eu organizo cada produto em coluna e crio o fundo do cartão. */
 .produto {
     display: flex;
     flex-direction: column;
@@ -328,6 +358,7 @@ a {
     border-radius: 10px;
 }
 
+/* Aqui eu ajusto a imagem para preencher um quadrado sem distorção. */
 .produto img {
     display: block;
     width: 100%;
@@ -336,7 +367,7 @@ a {
     border-radius: 4px;
 }
 
-/* Tipo */
+/* Eu formato a etiqueta que mostra se o produto é LP ou CD. */
 .tipo-produto {
     display: inline-block;
     align-self: flex-start;
@@ -349,12 +380,14 @@ a {
     font-weight: bold;
 }
 
+/* Aqui eu ajusto o título de cada produto. */
 .produto h3 {
     margin-bottom: 8px;
     color: #30271f;
     font-size: 18px;
 }
 
+/* Eu formato o texto descritivo e reservo espaço para manter os cartões alinhados. */
 .produto > p {
     min-height: 48px;
     margin-bottom: 14px;
@@ -363,7 +396,7 @@ a {
     line-height: 1.5;
 }
 
-/* Detalhes do card */
+/* Aqui eu organizo os detalhes do disco em três colunas. */
 .detalhes-card {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -371,12 +404,14 @@ a {
     margin-bottom: 14px;
 }
 
+/* Eu dou fundo, espaço interno e bordas arredondadas a cada detalhe. */
 .detalhes-card div {
     padding: 6px;
     border-radius: 6px;
     background-color: #f4efe6;
 }
 
+/* Aqui eu destaco os nomes dos detalhes, como lançamento e conservação. */
 .detalhes-card dt {
     margin-bottom: 3px;
     color: #78502b;
@@ -384,12 +419,13 @@ a {
     font-weight: bold;
 }
 
+/* Eu ajusto a aparência dos valores de cada detalhe. */
 .detalhes-card dd {
     color: #30271f;
     font-size: 12px;
 }
 
-/* Rodapé do card */
+/* Aqui eu alinho o preço e o botão na parte inferior do cartão. */
 .produto-rodape {
     display: flex;
     align-items: center;
@@ -398,6 +434,7 @@ a {
     margin-top: auto;
 }
 
+/* Eu destaco o preço e evito que ele quebre em várias linhas. */
 .preço {
     color: #30271f;
     font-size: 15px;
@@ -405,6 +442,7 @@ a {
     white-space: nowrap;
 }
 
+/* Aqui eu ajusto o botão de interesse dentro de cada cartão. */
 .produto .botao {
     padding: 10px 8px;
     font-size: 13px;
@@ -412,14 +450,15 @@ a {
     white-space: nowrap;
 }
 
+/* Em telas médias, eu reduzo a grade de produtos para duas colunas. */
 @media (max-width: 1000px) {
     .produtos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* Em telas menores, eu permito que o menu quebre e empilho o conteúdo do rodapé. */
 @media (max-width: 850px) {
-    /* Responsivo */
     .menu {
         flex-wrap: wrap;
         justify-content: center;
@@ -435,8 +474,8 @@ a {
     }
 }
 
+/* Em celulares, eu reduzo margens e organizo o conteúdo em uma coluna. */
 @media (max-width: 560px) {
-    /* Mobile */
     .container {
         width: min(100% - 28px, 1200px);
     }

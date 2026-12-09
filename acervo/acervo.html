@@ -1,7 +1,9 @@
+<!-- Eu declaro que este documento usa HTML e que seu conteúdo está em português do Brasil. -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
+    <!-- Aqui eu configuro a codificação, a adaptação para celulares, o título e o CSS da página. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acervo | Lado B</title>
@@ -9,13 +11,15 @@
 </head>
 
 <body>
-    <!-- Cabeçalho -->
+    <!-- Este cabeçalho reúne a marca do site e os links para as outras páginas. -->
     <header class="topo">
         <div class="container topo-conteudo">
+            <!-- Este link leva à página inicial e contém a marca do site. -->
             <a class="logo" href="../inicio/inicio.html" aria-label="LadoB - Início">
                 <img class="logo-imagem" src="./imagens/outras/logo.png" alt="">
                 <h1>LadoB</h1>
             </a>
+            <!-- Aqui eu crio a navegação principal e marco o acervo como página atual. -->
             <nav class="menu" aria-label="Navegação principal">
                 <a href="../inicio/inicio.html">Início</a>
                 <a class="ativo" href="#acervo">Acervo</a>
@@ -27,21 +31,23 @@
         </div>
     </header>
 
+    <!-- Dentro do conteúdo principal ficam a apresentação, o formulário, os filtros e os discos. -->
     <main>
-        <!-- Apresentação -->
+        <!-- Esta área apresenta o acervo e oferece um atalho para chegar até ele. -->
         <section class="apresentacao">
             <h1>Encontre seu próximo disco</h1>
             <p>Discos e CDs anunciados para venda ou troca por quem ama música.</p>
             <a href="#acervo" class="botao">Explorar o acervo</a>
         </section>
 
-        <!-- Acervo -->
+        <!-- Esta seção agrupa o formulário, os filtros e todas as categorias de discos. -->
         <section id="acervo" class="container">
             <h2>Acervo</h2>
 
-            <!-- Formulário visual, sem cadastro automático -->
+            <!-- O elemento details permite abrir e fechar o formulário pelo título abaixo. -->
             <details class="cadastro-disco">
                 <summary>Adicionar disco ao acervo</summary>
+                <!-- Os campos obrigatórios coletam informações básicas sobre o disco. -->
                 <form id="formulario-disco" class="formulario-disco">
                     <label>
                         Álbum
@@ -53,6 +59,7 @@
                     </label>
                     <label>
                         Categoria
+                        <!-- Aqui eu ofereço as categorias disponíveis para o disco. -->
                         <select name="categoria" required>
                             <option value="" selected disabled>Selecione uma categoria</option>
                             <option value="rock">Rock</option>
@@ -64,6 +71,7 @@
                     </label>
                     <label>
                         Formato
+                        <!-- Aqui eu permito escolher entre LP e CD. -->
                         <select name="formato" required>
                             <option value="" selected disabled>Selecione o formato</option>
                             <option value="lp">LP</option>
@@ -72,24 +80,29 @@
                     </label>
                     <label>
                         Ano de lançamento
+                        <!-- O campo numérico aceita anos a partir de 1900. -->
                         <input type="number" name="ano" min="1900" step="1" required>
                     </label>
                     <label>
                         Preço (R$)
+                        <!-- O preço aceita valores a partir de zero e centavos. -->
                         <input type="number" name="preco" min="0" step="0.01" placeholder="Ex.: 49.90" required>
                     </label>
                     <label class="campo-descricao">
                         Descrição
+                        <!-- Esta área permite escrever uma descrição em várias linhas. -->
                         <textarea name="descricao" rows="3" required></textarea>
                     </label>
+                    <!-- Este botão envia o formulário para a confirmação local do JavaScript. -->
                     <div class="formulario-disco-acoes">
                         <button class="botao" type="submit">Adicionar disco</button>
                     </div>
                 </form>
             </details>
+            <!-- O JavaScript preenche este espaço com a mensagem temporária do formulário. -->
             <p id="mensagem-formulario" class="mensagem-formulario" role="status" aria-live="polite"></p>
 
-            <!-- Filtros -->
+            <!-- Estes links filtram as categorias; o botão mostra todos os discos novamente. -->
             <nav class="categorias" aria-label="Categorias do acervo">
                 <a href="#rock">Rock</a>
                 <a href="#mpb">MPB</a>
@@ -99,10 +112,11 @@
                 <button class="limpar-filtros" type="button">Remover filtros</button>
             </nav>
 
-            <!-- Rock -->
+            <!-- Esta seção contém os discos da categoria Rock. -->
             <section class="categoria-produtos" id="rock" aria-labelledby="titulo-rock">
                 <h2 id="titulo-rock">Rock</h2>
                 <div class="produtos">
+                    <!-- Cada cartão reúne capa, tipo, descrição, detalhes, preço e contato. -->
                     <article class="produto">
                         <img src="./imagens/rock/legiao.png" alt="LP de rock">
                         <span class="tipo-produto">LP</span>
@@ -166,7 +180,7 @@
                 </div>
             </section>
 
-            <!-- MPB -->
+            <!-- Esta seção contém os discos de MPB, usando o mesmo formato de cartão. -->
             <section class="categoria-produtos" id="mpb" aria-labelledby="titulo-mpb">
                 <h2 id="titulo-mpb">MPB</h2>
                 <div class="produtos">
@@ -233,7 +247,7 @@
                 </div>
             </section>
 
-            <!-- Clássica -->
+            <!-- Esta seção contém os discos de música clássica. -->
             <section class="categoria-produtos" id="classica" aria-labelledby="titulo-classica">
                 <h2 id="titulo-classica">Clássica</h2>
                 <div class="produtos">
@@ -300,7 +314,7 @@
                 </div>
             </section>
 
-            <!-- Jazz -->
+            <!-- Esta seção contém os discos de Jazz. -->
             <section class="categoria-produtos" id="jazz" aria-labelledby="titulo-jazz">
                 <h2 id="titulo-jazz">Jazz</h2>
                 <div class="produtos">
@@ -367,7 +381,7 @@
                 </div>
             </section>
 
-            <!-- Samba -->
+            <!-- Esta seção contém os discos de Samba. -->
             <section class="categoria-produtos" id="samba" aria-labelledby="titulo-samba">
                 <h2 id="titulo-samba">Samba</h2>
                 <div class="produtos">
@@ -436,7 +450,7 @@
         </section>
     </main>
 
-    <!-- Rodapé do acervo -->
+    <!-- O rodapé reúne informações sobre o site e links de navegação. -->
     <footer class="rodape">
         <div class="rodape-conteudo">
             <div class="rodape-logo">
@@ -444,6 +458,7 @@
                 <p>Conectando colecionadores, compartilhando música e mantendo a paixão pelo vinil viva.</p>
             </div>
 
+            <!-- Aqui eu repito os links principais para facilitar a navegação pelo rodapé. -->
             <nav class="rodape-links" aria-label="Navegação do rodapé">
                 <h3>Navegação</h3>
                 <a href="../inicio/inicio.html">Início</a>
@@ -466,7 +481,7 @@
         </div>
     </footer>
 
-    <!-- Filtros e confirmação visual do formulário -->
+    <!-- Estes arquivos JavaScript controlam os filtros e a mensagem do formulário. -->
     <script src="./acervo-filtros.js"></script>
     <script src="./acervo-formulario.js"></script>
 </body>
