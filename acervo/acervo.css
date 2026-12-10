@@ -91,6 +91,10 @@ a {
     transition: 0.3s;
 }
 
+.apresentacao .botao {
+    background-color: #b93c0a;
+}
+
 /* Eu mudo a cor e levanto o botão ao passar o cursor. */
 .botao:hover {
     background-color: #78502b;
@@ -370,6 +374,7 @@ a {
     background-color: white;
     padding: 12px;
     border-radius: 10px;
+    border-bottom: 4px solid #b93c0a;
 }
 
 /* Aqui eu ajusto a imagem para preencher um quadrado sem distorção. */
