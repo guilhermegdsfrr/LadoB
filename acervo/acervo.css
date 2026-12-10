@@ -91,6 +91,10 @@ a {
     transition: 0.3s;
 }
 
+.apresentacao .botao {
+    background-color: #b93c0a;
+}
+
 /* Eu mudo a cor e levanto o botão ao passar o cursor. */
 .botao:hover {
     background-color: #78502b;
