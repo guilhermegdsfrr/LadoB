@@ -77,7 +77,7 @@ a {
 /* Botões */
 .botao {
     display: inline-block;
-    background-color: #a46d35;
+    background-color: #b93c0a;
     color: white;
     padding: 15px 25px;
     border-radius: 4px;
@@ -326,6 +326,7 @@ a {
     background-color: white;
     padding: 12px;
     border-radius: 10px;
+    border-bottom: 4px solid #b93c0a;
 }
 
 .produto img {
