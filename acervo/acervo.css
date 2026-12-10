@@ -249,7 +249,7 @@ a {
     cursor: pointer;
 }
 
-/* Confirmação temporária após o envio visual */
+/* Confirmação temporária após o envio visual. */
 .mensagem-formulario {
     margin: -14px 0 28px;
     padding: 14px 18px;
