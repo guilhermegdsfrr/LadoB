@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 
 <head>
+    <!-- Configuração da página -->
+
+    <!-- Aqui eu configuro a codificação, a adaptação para celulares, o título e o CSS da página. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acervo | Lado B</title>
@@ -9,15 +12,17 @@
 </head>
 
 <body>
-    <!-- Cabeçalho -->
+    <!-- Topo -->
+
+    <!-- Este cabeçalho reúne a marca do site e os links para as outras páginas. -->
     <header class="topo">
         <div class="container topo-conteudo">
+            <!-- Este link leva à página inicial e contém a marca do site. -->
             <a class="logo" href="../inicio/inicio.html" aria-label="LadoB - Início">
-                <div class="imagem1">
-                    <img src="../logo.png" alt="">
-                </div>
-                <h1>Lado B</h1>
+                <img class="logo-imagem" src="./imagens/outras/logo.png" alt="">
+                <h1>LadoB</h1>
             </a>
+            <!-- Aqui eu crio a navegação principal e marco o acervo como página atual. -->
             <nav class="menu" aria-label="Navegação principal">
                 <a href="../inicio/inicio.html">Início</a>
                 <a class="ativo" href="#acervo">Acervo</a>
@@ -29,8 +34,11 @@
         </div>
     </header>
 
+    <!-- Dentro do conteúdo principal ficam a apresentação, o formulário, os filtros e os discos. -->
     <main>
         <!-- Apresentação -->
+
+        <!-- Esta área apresenta o acervo e oferece um atalho para chegar até ele. -->
         <section class="apresentacao">
             <h1>Encontre seu próximo disco</h1>
             <p>Discos e CDs anunciados para venda ou troca por quem ama música.</p>
@@ -38,20 +46,31 @@
         </section>
 
         <!-- Acervo -->
+        
+        <!-- Esta seção agrupa o formulário, os filtros e todas as categorias de discos. -->
         <section id="acervo" class="container">
             <h2>Acervo</h2>
 
-            <!-- Cadastro -->
-            <details class="cadastro-produto">
-                <summary>Adicionar novo produto</summary>
-                <form id="form-produto" class="form-produto">
+            <!-- Envio de formulário -->
+
+            <!-- O elemento details permite abrir e fechar o formulário pelo título abaixo. -->
+            <details class="cadastro-disco">
+                <summary>Adicionar disco ao acervo</summary>
+                <!-- Os campos obrigatórios coletam informações básicas sobre o disco. -->
+                <form id="formulario-disco" class="formulario-disco">
                     <label>
-                        Nome
-                        <input type="text" name="nome" required>
+                        Álbum
+                        <input type="text" name="album" required>
+                    </label>
+                    <label>
+                        Artista ou grupo
+                        <input type="text" name="artista" required>
                     </label>
                     <label>
                         Categoria
+                        <!-- Aqui eu ofereço as categorias disponíveis para o disco. -->
                         <select name="categoria" required>
+                            <option value="" selected disabled>Selecione uma categoria</option>
                             <option value="rock">Rock</option>
                             <option value="mpb">MPB</option>
                             <option value="classica">Clássica</option>
@@ -61,103 +80,65 @@
                     </label>
                     <label>
                         Formato
+                        <!-- Aqui eu permito escolher entre LP e CD. -->
                         <select name="formato" required>
-                            <option value="LP">LP</option>
-                            <option value="CD">CD</option>
+                            <option value="" selected disabled>Selecione o formato</option>
+                            <option value="lp">LP</option>
+                            <option value="cd">CD</option>
                         </select>
-                    </label>
-                    <label>
-                        Preço
-                        <input type="number" name="preco" min="0" step="0.01" required>
                     </label>
                     <label>
                         Ano de lançamento
-                        <input type="number" name="lancamento" min="1900" max="2099" required>
+                        <!-- O campo numérico aceita anos a partir de 1900. -->
+                        <input type="number" name="ano" min="1900" step="1" required>
                     </label>
                     <label>
-                        Estado
-                        <select name="estado" required>
-                            <option value="Novo">Novo</option>
-                            <option value="Usado">Usado</option>
-                        </select>
-                    </label>
-                    <label>
-                        Conservação
-                        <select name="conservacao" required>
-                            <option value="Excelente">Excelente</option>
-                            <option value="Muito bom">Muito bom</option>
-                            <option value="Bom">Bom</option>
-                            <option value="Regular">Regular</option>
-                        </select>
-                    </label>
-                    <label>
-                        Caminho da imagem ou link
-                        <input type="text" name="imagem" value="../disco.png">
+                        Preço (R$)
+                        <!-- O preço aceita valores a partir de zero e centavos. -->
+                        <input type="number" name="preco" min="0" step="0.01" placeholder="Ex.: 49.90" required>
                     </label>
                     <label class="campo-descricao">
                         Descrição
+                        <!-- Esta área permite escrever uma descrição em várias linhas. -->
                         <textarea name="descricao" rows="3" required></textarea>
                     </label>
-                    <div class="form-produto-acoes">
-                        <button type="submit" class="botao">Salvar produto</button>
-                        <button type="button" class="botao botao-secundario" id="limpar-produtos">Limpar adicionados</button>
+                    <!-- Este botão envia o formulário para a confirmação local do JavaScript. -->
+                    <div class="formulario-disco-acoes">
+                        <button class="botao" type="submit">Adicionar disco</button>
                     </div>
                 </form>
             </details>
+            <!-- O JavaScript preenche este espaço com a mensagem temporária do formulário. -->
+            <p id="mensagem-formulario" class="mensagem-formulario" role="status" aria-live="polite"></p>
 
             <!-- Filtros -->
+
+            <!-- Estes links filtram as categorias; o botão mostra todos os discos novamente. -->
             <nav class="categorias" aria-label="Categorias do acervo">
                 <a href="#rock">Rock</a>
                 <a href="#mpb">MPB</a>
                 <a href="#classica">Clássica</a>
                 <a href="#jazz">Jazz</a>
                 <a href="#samba">Samba</a>
+                <button class="limpar-filtros" type="button">Remover filtros</button>
             </nav>
 
-            <!-- Rock -->
+            <!-- Categoria: Rock -->
+
+            <!-- Esta seção contém os discos da categoria Rock. -->
             <section class="categoria-produtos" id="rock" aria-labelledby="titulo-rock">
                 <h2 id="titulo-rock">Rock</h2>
                 <div class="produtos">
-                    <!-- Produto -->
+                    <!-- Cada cartão reúne capa, tipo, descrição, detalhes, preço e contato. -->
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de rock">
+                        <img src="./imagens/rock/legiao.png" alt="LP de rock">
                         <span class="tipo-produto">LP</span>
-                        <h3>Rock Clássico</h3>
-                        <p>Álbum raro em vinil, capa original e bom estado.</p>
+                        <h3>Legião Urbana — Dois</h3>
+                        <p>Segundo álbum da banda, com rock brasileiro e letras que abordam relações, juventude e questões sociais.</p>
                         <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>1977</dd></div>
+                            <div><dt>Lançamento</dt><dd>1986</dd></div>
                             <div><dt>Estado</dt><dd>Usado</dd></div>
                             <div><dt>Conservação</dt><dd>Muito bom</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 80,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                    <article class="produto">
-                        <img src="../disco.png" alt="CD de rock">
-                        <span class="tipo-produto">CD</span>
-                        <h3>Rock Nacional</h3>
-                        <p>CD original com encarte completo e excelente conservação.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>1998</dd></div>
-                            <div><dt>Estado</dt><dd>Usado</dd></div>
-                            <div><dt>Conservação</dt><dd>Bom</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 35,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                    <article class="produto">
-                        <img src="../disco.png" alt="LP de rock alternativo">
-                        <span class="tipo-produto">LP</span>
-                        <h3>Rock Alternativo</h3>
-                        <p>Disco para colecionadores, edição importada e lacrada.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2024</dd></div>
-                            <div><dt>Estado</dt><dd>Novo</dd></div>
-                            <div><dt>Conservação</dt><dd>Lacrado</dd></div>
                         </dl>
                         <div class="produto-rodape">
                             <span class="preço">R$ 120,00</span>
@@ -165,118 +146,14 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de rock independente">
+                        <img src="./imagens/rock/nirvana.png" alt="CD de rock">
                         <span class="tipo-produto">CD</span>
-                        <h3>Noites Elétricas</h3>
-                        <p>Seleção de rock independente com encarte ilustrado.</p>
+                        <h3>Nirvana — Nevermind</h3>
+                        <p>Álbum marcante do grunge, conhecido pela combinação de guitarras distorcidas e melodias pop.</p>
                         <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2006</dd></div>
-                            <div><dt>Estado</dt><dd>Usado</dd></div>
-                            <div><dt>Conservação</dt><dd>Excelente</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 42,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- MPB -->
-            <section class="categoria-produtos" id="mpb" aria-labelledby="titulo-mpb">
-                <h2 id="titulo-mpb">MPB</h2>
-                <div class="produtos">
-                    <article class="produto">
-                        <img src="../disco.png" alt="LP de MPB">
-                        <span class="tipo-produto">LP</span>
-                        <h3>MPB Essencial</h3>
-                        <p>Coletânea em vinil com grandes nomes da música brasileira.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>1984</dd></div>
-                            <div><dt>Estado</dt><dd>Usado</dd></div>
-                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 90,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                    <article class="produto">
-                        <img src="../disco.png" alt="CD de MPB">
-                        <span class="tipo-produto">CD</span>
-                        <h3>MPB Acústica</h3>
-                        <p>CD original com arranjos acústicos e encarte completo.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2012</dd></div>
+                            <div><dt>Lançamento</dt><dd>1991</dd></div>
                             <div><dt>Estado</dt><dd>Usado</dd></div>
                             <div><dt>Conservação</dt><dd>Bom</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 40,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                    <article class="produto">
-                        <img src="../disco.png" alt="LP de MPB">
-                        <span class="tipo-produto">LP</span>
-                        <h3>MPB Brasil</h3>
-                        <p>Disco clássico em ótima audição e capa preservada.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>1975</dd></div>
-                            <div><dt>Estado</dt><dd>Usado</dd></div>
-                            <div><dt>Conservação</dt><dd>Bom</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 75,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                    <article class="produto">
-                        <img src="../disco.png" alt="CD de canções brasileiras">
-                        <span class="tipo-produto">CD</span>
-                        <h3>Cantos do Brasil</h3>
-                        <p>Canções brasileiras em gravação remasterizada.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2018</dd></div>
-                            <div><dt>Estado</dt><dd>Novo</dd></div>
-                            <div><dt>Conservação</dt><dd>Lacrado</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 55,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Clássica -->
-            <section class="categoria-produtos" id="classica" aria-labelledby="titulo-classica">
-                <h2 id="titulo-classica">Clássica</h2>
-                <div class="produtos">
-                    <article class="produto">
-                        <img src="../disco.png" alt="LP de música clássica">
-                        <span class="tipo-produto">LP</span>
-                        <h3>Sinfonias</h3>
-                        <p>Disco duplo com uma seleção de grandes sinfonias.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>1969</dd></div>
-                            <div><dt>Estado</dt><dd>Usado</dd></div>
-                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 95,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                    <article class="produto">
-                        <img src="../disco.png" alt="CD de música clássica">
-                        <span class="tipo-produto">CD</span>
-                        <h3>Concertos</h3>
-                        <p>CD remasterizado com peças para piano e orquestra.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2008</dd></div>
-                            <div><dt>Estado</dt><dd>Usado</dd></div>
-                            <div><dt>Conservação</dt><dd>Excelente</dd></div>
                         </dl>
                         <div class="produto-rodape">
                             <span class="preço">R$ 45,00</span>
@@ -284,65 +161,28 @@
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de ópera">
+                        <img src="./imagens/rock/pink.png" alt="LP de rock alternativo">
                         <span class="tipo-produto">LP</span>
-                        <h3>Árias e Ópera</h3>
-                        <p>LP com interpretações clássicas e capa ilustrada.</p>
+                        <h3>Pink Floyd — The Dark Side of the Moon</h3>
+                        <p>Álbum conceitual de rock progressivo, com sintetizadores, efeitos de estúdio e temas ligados à experiência humana.</p>
                         <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>1982</dd></div>
+                            <div><dt>Lançamento</dt><dd>1973</dd></div>
                             <div><dt>Estado</dt><dd>Usado</dd></div>
                             <div><dt>Conservação</dt><dd>Bom</dd></div>
                         </dl>
                         <div class="produto-rodape">
-                            <span class="preço">R$ 110,00</span>
+                            <span class="preço">R$ 180,00</span>
                             <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de música clássica para piano">
-                        <span class="tipo-produto">CD</span>
-                        <h3>Noturnos para Piano</h3>
-                        <p>Interpretações intimistas de obras para piano solo.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2016</dd></div>
-                            <div><dt>Estado</dt><dd>Usado</dd></div>
-                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 48,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Jazz -->
-            <section class="categoria-produtos" id="jazz" aria-labelledby="titulo-jazz">
-                <h2 id="titulo-jazz">Jazz</h2>
-                <div class="produtos">
-                    <article class="produto">
-                        <img src="../disco.png" alt="LP de jazz">
+                        <img src="./imagens/rock/queen.png" alt="LP de rock">
                         <span class="tipo-produto">LP</span>
-                        <h3>Jazz Tradicional</h3>
-                        <p>Vinil clássico com gravação histórica e ótimo estado.</p>
+                        <h3>Queen — A Night at the Opera</h3>
+                        <p>Disco que mistura hard rock, baladas e arranjos elaborados, mostrando a variedade musical do Queen.</p>
                         <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>1962</dd></div>
+                            <div><dt>Lançamento</dt><dd>1975</dd></div>
                             <div><dt>Estado</dt><dd>Usado</dd></div>
-                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 100,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                    <article class="produto">
-                        <img src="../disco.png" alt="CD de jazz">
-                        <span class="tipo-produto">CD</span>
-                        <h3>Jazz Moderno</h3>
-                        <p>CD com músicos contemporâneos e encarte original.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2015</dd></div>
-                            <div><dt>Estado</dt><dd>Novo</dd></div>
                             <div><dt>Conservação</dt><dd>Excelente</dd></div>
                         </dl>
                         <div class="produto-rodape">
@@ -350,30 +190,138 @@
                             <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
                         </div>
                     </article>
+                </div>
+            </section>
+
+            <!-- Categoria: MPB -->
+
+            <!-- Esta seção contém os discos de MPB, usando o mesmo formato de cartão. -->
+            <section class="categoria-produtos" id="mpb" aria-labelledby="titulo-mpb">
+                <h2 id="titulo-mpb">MPB</h2>
+                <div class="produtos">
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de bossa jazz">
+                        <img src="./imagens/mpb/Djavan.png" alt="LP de MPB">
                         <span class="tipo-produto">LP</span>
-                        <h3>Bossa Jazz</h3>
-                        <p>LP importado reunindo ritmos de jazz e bossa nova.</p>
+                        <h3>Djavan — Luz</h3>
+                        <p>Álbum de MPB com arranjos sofisticados, elementos de samba e jazz e a voz característica de Djavan.</p>
                         <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2023</dd></div>
-                            <div><dt>Estado</dt><dd>Novo</dd></div>
-                            <div><dt>Conservação</dt><dd>Lacrado</dd></div>
+                            <div><dt>Lançamento</dt><dd>1982</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
                         </dl>
                         <div class="produto-rodape">
-                            <span class="preço">R$ 130,00</span>
+                            <span class="preço">R$ 120,00</span>
                             <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de jazz instrumental">
-                        <span class="tipo-produto">CD</span>
-                        <h3>Improviso ao Entardecer</h3>
-                        <p>Gravação instrumental com piano, baixo e bateria.</p>
+                        <img src="./imagens/mpb/chico.png" alt="LP de MPB">
+                        <span class="tipo-produto">LP</span>
+                        <h3>Chico Buarque — Construção</h3>
+                        <p>Disco de MPB que combina samba, arranjos orquestrais e observações sobre a vida urbana brasileira.</p>
                         <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2021</dd></div>
-                            <div><dt>Estado</dt><dd>Novo</dd></div>
-                            <div><dt>Conservação</dt><dd>Lacrado</dd></div>
+                            <div><dt>Lançamento</dt><dd>1971</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Bom</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 70,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                    <article class="produto">
+                        <img src="./imagens/mpb/milton.png" alt="LP de MPB">
+                        <span class="tipo-produto">LP</span>
+                        <h3>Milton Nascimento e Lô Borges — Clube da Esquina</h3>
+                        <p>Álbum coletivo que reúne MPB, rock e sonoridades mineiras em arranjos vocais e instrumentais diversos.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1972</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Bom</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 160,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                    <article class="produto">
+                        <img src="./imagens/mpb/elis&tom.png" alt="LP de canções brasileiras">
+                        <span class="tipo-produto">LP</span>
+                        <h3>Elis Regina e Tom Jobim — Elis & Tom</h3>
+                        <p>Encontro da interpretação de Elis Regina com as composições e os arranjos de Tom Jobim.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1974</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 75,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Categoria: Clássica -->
+
+            <!-- Esta seção contém os discos de música clássica. -->
+            <section class="categoria-produtos" id="classica" aria-labelledby="titulo-classica">
+                <h2 id="titulo-classica">Clássica</h2>
+                <div class="produtos">
+                    <article class="produto">
+                        <img src="./imagens/classica/bach.png" alt="LP de música clássica">
+                        <span class="tipo-produto">LP</span>
+                        <h3>J. S. Bach — Goldberg Variations, Glenn Gould</h3>
+                        <p>Interpretação ao piano de Glenn Gould das variações para teclado compostas por Johann Sebastian Bach.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1956</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 110,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                    <article class="produto">
+                        <img src="./imagens/classica/beeth.png" alt="LP de música clássica">
+                        <span class="tipo-produto">LP</span>
+                        <h3>Beethoven — Sinfonias nº 5 e nº 7, Herbert von Karajan</h3>
+                        <p>Gravações sinfônicas de Beethoven conduzidas por Karajan com a Filarmônica de Berlim.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1963</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Excelente</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 70,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                    <article class="produto">
+                        <img src="./imagens/classica/vivaldi.png" alt="CD de ópera">
+                        <span class="tipo-produto">CD</span>
+                        <h3>Vivaldi — The Four Seasons, Nigel Kennedy</h3>
+                        <p>Concertos para violino de Vivaldi interpretados pelo violinista Nigel Kennedy.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1989</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Bom</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 80,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                    <article class="produto">
+                        <img src="./imagens/classica/mozart.png" alt="LP de música clássica para piano">
+                        <span class="tipo-produto">LP</span>
+                        <h3>Mozart — Requiem, Karl Böhm</h3>
+                        <p>Gravação da obra sacra de Mozart com solistas, coro e orquestra sob a regência de Karl Böhm.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1971</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
                         </dl>
                         <div class="produto-rodape">
                             <span class="preço">R$ 65,00</span>
@@ -383,67 +331,138 @@
                 </div>
             </section>
 
-            <!-- Samba -->
-            <section class="categoria-produtos" id="samba" aria-labelledby="titulo-samba">
-                <h2 id="titulo-samba">Samba</h2>
+            <!-- Categoria: Jazz -->
+
+            <!-- Esta seção contém os discos de Jazz. -->
+            <section class="categoria-produtos" id="jazz" aria-labelledby="titulo-jazz">
+                <h2 id="titulo-jazz">Jazz</h2>
                 <div class="produtos">
                     <article class="produto">
-                        <img src="../disco.png" alt="LP de samba">
+                        <img src="./imagens/jazz/miles.png" alt="LP de jazz">
                         <span class="tipo-produto">LP</span>
-                        <h3>Samba de Raiz</h3>
-                        <p>Vinil com sambas tradicionais e gravação original.</p>
+                        <h3>Miles Davis — Kind of Blue</h3>
+                        <p>Álbum de jazz modal com Miles Davis e músicos como John Coltrane e Bill Evans.</p>
                         <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>1978</dd></div>
+                            <div><dt>Lançamento</dt><dd>1959</dd></div>
                             <div><dt>Estado</dt><dd>Usado</dd></div>
                             <div><dt>Conservação</dt><dd>Muito bom</dd></div>
                         </dl>
                         <div class="produto-rodape">
-                            <span class="preço">R$ 85,00</span>
+                            <span class="preço">R$ 140,00</span>
                             <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de samba">
-                        <span class="tipo-produto">CD</span>
-                        <h3>Samba Cantado</h3>
-                        <p>CD nacional em excelente estado com encarte.</p>
-                        <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2010</dd></div>
-                            <div><dt>Estado</dt><dd>Usado</dd></div>
-                            <div><dt>Conservação</dt><dd>Bom</dd></div>
-                        </dl>
-                        <div class="produto-rodape">
-                            <span class="preço">R$ 38,00</span>
-                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
-                        </div>
-                    </article>
-                    <article class="produto">
-                        <img src="../disco.png" alt="LP de samba moderno">
+                        <img src="./imagens/jazz/john.png" alt="LP de jazz">
                         <span class="tipo-produto">LP</span>
-                        <h3>Samba Contemporâneo</h3>
-                        <p>Disco recente com produção independente e capa especial.</p>
+                        <h3>John Coltrane — A Love Supreme</h3>
+                        <p>Suíte de jazz em quatro partes, gravada pelo quarteto clássico de John Coltrane.</p>
                         <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2025</dd></div>
-                            <div><dt>Estado</dt><dd>Novo</dd></div>
-                            <div><dt>Conservação</dt><dd>Lacrado</dd></div>
+                            <div><dt>Lançamento</dt><dd>1965</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
                         </dl>
                         <div class="produto-rodape">
-                            <span class="preço">R$ 70,00</span>
+                            <span class="preço">R$ 60,00</span>
                             <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
                         </div>
                     </article>
                     <article class="produto">
-                        <img src="../disco.png" alt="CD de samba de roda">
-                        <span class="tipo-produto">CD</span>
-                        <h3>Roda de Domingo</h3>
-                        <p>Sambas de roda gravados ao vivo em uma tarde especial.</p>
+                        <img src="./imagens/jazz/dave.png" alt="LP de bossa jazz">
+                        <span class="tipo-produto">LP</span>
+                        <h3>Dave Brubeck Quartet — Time Out</h3>
+                        <p>Quarteto de jazz conhecido por explorar compassos incomuns em faixas instrumentais.</p>
                         <dl class="detalhes-card">
-                            <div><dt>Lançamento</dt><dd>2019</dd></div>
+                            <div><dt>Lançamento</dt><dd>1959</dd></div>
                             <div><dt>Estado</dt><dd>Usado</dd></div>
                             <div><dt>Conservação</dt><dd>Bom</dd></div>
                         </dl>
                         <div class="produto-rodape">
-                            <span class="preço">R$ 36,00</span>
+                            <span class="preço">R$ 90,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                    <article class="produto">
+                        <img src="./imagens/jazz/joao.png" alt="LP de jazz instrumental">
+                        <span class="tipo-produto">LP</span>
+                        <h3>João Gilberto — Amoroso</h3>
+                        <p>Álbum de bossa nova com repertório de canções brasileiras e arranjos orquestrais.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1977</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 55,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Categoria: Samba -->
+
+            <!-- Esta seção contém os discos de Samba. -->
+            <section class="categoria-produtos" id="samba" aria-labelledby="titulo-samba">
+                <h2 id="titulo-samba">Samba</h2>
+                <div class="produtos">
+                    <article class="produto">
+                        <img src="./imagens/samba/cartola.png" alt="LP de samba">
+                        <span class="tipo-produto">LP</span>
+                        <h3>Cartola — Cartola</h3>
+                        <p>Álbum de estreia solo do sambista, com voz e violão em arranjos marcados pelo samba tradicional.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1976</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Muito bom</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 130,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                    <article class="produto">
+                        <img src="./imagens/samba/paulinho.png" alt="LP de samba">
+                        <span class="tipo-produto">LP</span>
+                        <h3>Paulinho da Viola — Foi um Rio que Passou em Minha Vida</h3>
+                        <p>Disco que reúne sambas de Paulinho da Viola e destaca sua atuação como compositor e intérprete.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1970</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Bom</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 60,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                    <article class="produto">
+                        <img src="./imagens/samba/clara.png" alt="LP de samba moderno">
+                        <span class="tipo-produto">LP</span>
+                        <h3>Clara Nunes — Alvorecer</h3>
+                        <p>Álbum de samba que consolidou a carreira de Clara Nunes e reúne ritmos afro-brasileiros.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1974</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Bom</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 80,00</span>
+                            <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
+                        </div>
+                    </article>
+                    <article class="produto">
+                        <img src="./imagens/samba/beth.png" alt="LP de samba de roda">
+                        <span class="tipo-produto">LP</span>
+                        <h3>Beth Carvalho — De Pé no Chão</h3>
+                        <p>Álbum de samba de Beth Carvalho com repertório ligado às rodas e tradições do gênero.</p>
+                        <dl class="detalhes-card">
+                            <div><dt>Lançamento</dt><dd>1978</dd></div>
+                            <div><dt>Estado</dt><dd>Usado</dd></div>
+                            <div><dt>Conservação</dt><dd>Bom</dd></div>
+                        </dl>
+                        <div class="produto-rodape">
+                            <span class="preço">R$ 55,00</span>
                             <a href="https://api.whatsapp.com/send?phone=5511999999999" class="botao" target="_blank">Tenho interesse</a>
                         </div>
                     </article>
@@ -453,37 +472,29 @@
     </main>
 
     <!-- Rodapé -->
-<footer class="rodape">
-    <div class="rodape-conteudo">
-      <div class="rodape-logo">
-        <h2>Lado B</h2>
 
-        <p>
-          Conectando colecionadores, compartilhando música e mantendo a paixão
-          pelo vinil viva.
-        </p>
-      </div>
+    <!-- O rodapé reúne informações sobre o site e links de navegação. -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <div class="rodape-logo">
+                <h2>Lado B</h2>
+                <p>Conectando colecionadores, compartilhando música e mantendo a paixão pelo vinil viva.</p>
+            </div>
 
-      <div class="rodape-links">
-        <h3>Navegação</h3>
+            <!-- Aqui eu repito os links principais para facilitar a navegação pelo rodapé. -->
+            <nav class="rodape-links" aria-label="Navegação do rodapé">
+                <h3>Navegação</h3>
+                <a href="../inicio/inicio.html">Início</a>
+                <a href="acervo.html" class="ativo">Acervo</a>
+                <a href="../como trocar/como-trocar.html">Como Trocar</a>
+                <a href="../eventos/eventos.html">Eventos</a>
+                <a href="../sobre/sobre.html">Sobre</a>
+                <a href="../contato/contato.html">Contato</a>
+            </nav>
 
-            <a href="../inicio/inicio.html" class="ativo">Início</a>
-            <a href="acervo.html">Acervo</a>
-            <a href="../como trocar/como-trocar.html">Como Trocar</a>
-            <a href="../eventos/eventos.html">Eventos</a>
-            <a href="../sobre/sobre.html">Sobre</a>
-            <a href="../contato/contato.html">Contato</a>
-      </div>
-
-      <div class="rodape-info">
-        <h3>Nosso propósito</h3>
-
-        <p>
-          Incentivar a cultura musical, a sustentabilidade e a circulação de
-          discos de vinil entre colecionadores.
-        </p>
-      </div>
-    </div>
+            <div class="rodape-info">
+                <h3>Nosso propósito</h3>
+                <p>Incentivar a cultura musical, a sustentabilidade e a circulação de discos de vinil entre colecionadores.</p>
             </div>
         </div>
 
@@ -493,151 +504,10 @@
         </div>
     </footer>
 
-    <!-- Filtros -->
-    <script>
-        const linksCategorias = document.querySelectorAll('.categorias a');
-        const secoesCategorias = document.querySelectorAll('.categoria-produtos');
+    <!-- Scripts do acervo -->
 
-        function atualizarCategoriaAtiva() {
-            const categoriaAtual = window.location.hash;
-            const hashesCategorias = new Set(
-                Array.from(secoesCategorias, (secao) => `#${secao.id}`)
-            );
-            const filtroAtivo = hashesCategorias.has(categoriaAtual);
-
-            linksCategorias.forEach((link) => {
-                link.classList.toggle('categoria-ativa', filtroAtivo && link.hash === categoriaAtual);
-            });
-
-            secoesCategorias.forEach((secao) => {
-                secao.hidden = filtroAtivo && `#${secao.id}` !== categoriaAtual;
-            });
-        }
-
-        linksCategorias.forEach((link) => {
-            link.addEventListener('click', (evento) => {
-                evento.preventDefault();
-
-                const categoriaSelecionada = link.hash;
-                const categoriaAtual = window.location.hash;
-
-                if (categoriaAtual === categoriaSelecionada) {
-                    history.pushState(null, '', window.location.pathname);
-                    document.querySelector('#acervo')?.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                    history.pushState(null, '', categoriaSelecionada);
-                    document.querySelector(categoriaSelecionada)?.scrollIntoView({ behavior: 'smooth' });
-                }
-
-                atualizarCategoriaAtiva();
-            });
-        });
-
-        window.addEventListener('hashchange', atualizarCategoriaAtiva);
-        window.addEventListener('popstate', atualizarCategoriaAtiva);
-        atualizarCategoriaAtiva();
-
-        const chaveProdutos = 'ladoB-produtos-adicionados';
-        const formProduto = document.querySelector('#form-produto');
-        const botaoLimparProdutos = document.querySelector('#limpar-produtos');
-
-        function lerProdutos() {
-            return JSON.parse(localStorage.getItem(chaveProdutos) || '[]');
-        }
-
-        function criarCardProduto(produto) {
-            const artigo = document.createElement('article');
-            artigo.className = 'produto';
-
-            const imagem = document.createElement('img');
-            imagem.src = produto.imagem;
-            imagem.alt = `${produto.formato} de ${produto.nome}`;
-
-            const formato = document.createElement('span');
-            formato.className = 'tipo-produto';
-            formato.textContent = produto.formato;
-
-            const titulo = document.createElement('h3');
-            titulo.textContent = produto.nome;
-
-            const descricao = document.createElement('p');
-            descricao.textContent = produto.descricao;
-
-            const detalhes = document.createElement('dl');
-            detalhes.className = 'detalhes-card';
-
-            [
-                ['Lançamento', produto.lancamento],
-                ['Estado', produto.estado],
-                ['Conservação', produto.conservacao]
-            ].forEach(([rotulo, valor]) => {
-                const item = document.createElement('div');
-                const termo = document.createElement('dt');
-                const descricaoValor = document.createElement('dd');
-                termo.textContent = rotulo;
-                descricaoValor.textContent = valor;
-                item.append(termo, descricaoValor);
-                detalhes.append(item);
-            });
-
-            const rodape = document.createElement('div');
-            rodape.className = 'produto-rodape';
-
-            const preco = document.createElement('span');
-            preco.className = 'preço';
-            preco.textContent = `R$ ${Number(produto.preco).toLocaleString('pt-BR', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            })}`;
-
-            const interesse = document.createElement('a');
-            interesse.className = 'botao';
-            interesse.href = 'https://api.whatsapp.com/send?phone=5511999999999';
-            interesse.target = '_blank';
-            interesse.rel = 'noopener';
-            interesse.textContent = 'Tenho interesse';
-
-            rodape.append(preco, interesse);
-            artigo.append(imagem, formato, titulo, descricao, detalhes, rodape);
-
-            return artigo;
-        }
-
-        function mostrarProdutosAdicionados() {
-            document.querySelectorAll('[data-produto-adicionado]').forEach((produto) => produto.remove());
-
-            lerProdutos().forEach((produto) => {
-                const secao = document.querySelector(`#${produto.categoria} .produtos`);
-                if (secao) {
-                    const card = criarCardProduto(produto);
-                    card.dataset.produtoAdicionado = 'true';
-                    secao.append(card);
-                }
-            });
-        }
-
-        formProduto.addEventListener('submit', (evento) => {
-            evento.preventDefault();
-
-            const dados = new FormData(formProduto);
-            const novoProduto = Object.fromEntries(dados.entries());
-            const produtos = lerProdutos();
-
-            produtos.push(novoProduto);
-            localStorage.setItem(chaveProdutos, JSON.stringify(produtos));
-            formProduto.reset();
-            formProduto.querySelector('[name="imagem"]').value = '../disco.png';
-            mostrarProdutosAdicionados();
-            document.querySelector(`#${novoProduto.categoria}`).scrollIntoView({ behavior: 'smooth' });
-        });
-
-        botaoLimparProdutos.addEventListener('click', () => {
-            localStorage.removeItem(chaveProdutos);
-            mostrarProdutosAdicionados();
-        });
-
-        mostrarProdutosAdicionados();
-    </script>
+    <!-- Estes arquivos JavaScript controlam os filtros e a mensagem do formulário. -->
+    <script src="./acervo-filtros.js"></script>
+    <script src="./acervo-formulario.js"></script>
 </body>
-
 </html>
