@@ -1,0 +1,8 @@
+[build]
+  base = "."
+  publish = "."
+
+[[redirects]]
+  from = "/"
+  to = "/inicio/inicio.html"
+  status = 302
