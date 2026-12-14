@@ -4,18 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscrição em evento | Lado B</title>
-    <link rel="stylesheet" href="../base.css">
     <link rel="stylesheet" href="eventos.css">
+    <link rel="stylesheet" href="inscricao.css">
 
     <style>
         .pagina-inscricao {
             max-width: 560px;
             margin: 60px auto;
             padding: 40px;
-            background-color: #fff8ef;
+           background-color: rgba(255, 248, 239, 0.85);
+           backdrop-filter: blur(10px);
             border-radius: 8px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            font-family: Georgia, serif;
+            font-family: Arial, sans-serif;
             color: #3b2a1e;
         }
 
@@ -42,24 +43,25 @@
             margin-bottom: 20px;
             border: 1px solid #c9b8a8;
             border-radius: 6px;
-            font-family: inherit;
+            font-family: Arial, sans-serif;
             font-size: 16px;
             box-sizing: border-box;
         }
 
         .formulario-inscricao button {
-            background-color: #4a3728;
+            background-color: #b93c0a;
             color: #fff;
             border: none;
             padding: 14px 30px;
             border-radius: 6px;
-            font-family: inherit;
+            font-family: Arial, sans-serif;
             font-size: 17px;
             cursor: pointer;
         }
 
         .formulario-inscricao button:hover {
-            background-color: #2f2218;
+            background-color: #7f3112
+
         }
 
         .mensagem-sucesso {
@@ -78,6 +80,8 @@
     </style>
 </head>
 <body>
+    <iframe src="eventos.html" class="fundo-site" tabindex="-1" aria-hidden="true"></iframe>
+<div class="fundo-escuro"></div>
 
     <main class="pagina-inscricao">
         <h1>Inscrição em evento</h1>
